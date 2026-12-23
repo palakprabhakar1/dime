@@ -1,0 +1,79 @@
+/* The design system: change a color here and it changes everywhere. */
+:root {
+  --ink: #1a2b24;
+  --muted: #53655d;
+  --green: #2f5d4a;
+  --mint: #dcebe2;
+  --page: #eff5f1;
+  --card: #ffffff;
+  --line: #d3dfd8;
+  --yellow: #f6e5a0;
+  --heading: "Space Grotesk Variable", sans-serif;
+  --body: "Inter Variable", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.5;
+}
+
+h1, h2 { font-family: var(--heading); line-height: 1.15; margin: 0; }
+h1 { font-size: 2.25rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.125rem; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+
+/* Phone-width column, centered on bigger screens */
+.app { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 24px 20px 112px; }
+
+.stack { display: grid; gap: 20px; }
+
+.logo {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px;
+  font: 700 1.5rem var(--heading); text-decoration: none;
+}
+.logo span {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--yellow); border: 3px solid var(--ink);
+}
+
+.lead { color: var(--muted); font-size: 1.0625rem; }
+
+.button {
+  display: block; padding: 14px 20px; border-radius: 12px;
+  background: var(--green); color: white;
+  font-weight: 600; text-align: center; text-decoration: none;
+}
+.button:hover { background: var(--ink); }
+
+.card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 16px; padding: 18px;
+}
+.card p { color: var(--muted); margin-top: 4px; }
+
+.note { background: var(--yellow); border-radius: 12px; padding: 14px 16px; }
+
+/* Bottom navigation */
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--card); border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.nav ul {
+  display: flex; max-width: 480px; margin: 0 auto; padding: 8px 12px;
+  gap: 8px; list-style: none;
+}
+.nav li { flex: 1; }
+.nav a {
+  display: block; padding: 12px 4px; border-radius: 10px;
+  color: var(--muted); font-weight: 600; font-size: 0.9375rem;
+  text-align: center; text-decoration: none;
+}
+.nav a[aria-current="page"] { background: var(--mint); color: var(--green); }
