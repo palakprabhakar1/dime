@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function HomePage() {
   return (
     <div className="stack">
-      <h1>Plan a hangout everyone can afford.</h1>
+      <h1>No more awkward money talk.</h1>
       <p className="lead">
         Set your budget privately, and Dime finds plans that work for the whole
         group.
