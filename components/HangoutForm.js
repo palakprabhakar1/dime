@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import DayTimes from "./DayTimes";
 
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
@@ -10,6 +11,9 @@ export default function HangoutForm() {
   const [budget, setBudget] = useState(20);
   // What is in the typing box right now. It can be blank while someone types.
   const [typed, setTyped] = useState("20");
+
+  // The days you are free, each with its own list of time ranges.
+  const [days, setDays] = useState([]);
 
   const tooHigh = Number(typed) > MAX_BUDGET;
 
@@ -89,6 +93,8 @@ export default function HangoutForm() {
           Dime never shows anyone&apos;s budget or the group&apos;s limit.
         </p>
       </div>
+
+      <DayTimes days={days} setDays={setDays} />
     </form>
   );
 }

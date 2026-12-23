@@ -32,7 +32,7 @@ a { color: inherit; }
 /* Phone-width column, centered on bigger screens */
 .app { max-width: 480px; min-height: 100vh; margin: 0 auto; padding: 24px 20px 112px; }
 
-.stack { display: grid; gap: 20px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 
 .logo {
   display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px;
@@ -118,3 +118,29 @@ a { color: inherit; }
   color: var(--muted); font-size: 0.875rem;
 }
 .card .note { margin-top: 16px; color: var(--ink); font-size: 0.9375rem; }
+
+/* Days and time ranges */
+.add-day { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.add-day label { width: 100%; font-weight: 600; }
+.add-day input, .range select {
+  flex: 1; min-width: 0; height: 44px; padding: 0 10px;
+  border: 1px solid var(--muted); border-radius: 12px;
+  background: var(--card); color: var(--ink); font: 1rem var(--body);
+}
+.small-button {
+  height: 44px; padding: 0 16px; border: 0; border-radius: 12px;
+  background: var(--green); color: white;
+  font: 600 1rem var(--body); cursor: pointer;
+}
+.small-button:hover { background: var(--ink); }
+.text-button {
+  min-width: 44px; min-height: 44px; padding: 0; border: 0;
+  background: none; color: var(--green);
+  font: 600 0.9375rem var(--body); cursor: pointer;
+}
+.text-button:hover { text-decoration: underline; }
+.day { margin-top: 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+.day-top { display: flex; align-items: center; justify-content: space-between; }
+.day h3 { margin: 0; font: 700 1rem var(--heading); }
+.range { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.range select { padding: 0 2px; font-size: 0.9375rem; }
