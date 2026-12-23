@@ -164,9 +164,10 @@ button.button { width: 100%; border: 0; font: 600 1rem var(--body); cursor: poin
 .form-status .note { margin-bottom: 12px; }
 
 /* Hangout ideas */
-.ideas { scroll-margin-top: 20px; }
-.ideas:empty { display: none; }
-.ideas-title { font-size: 1.5rem; }
+.back-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  color: var(--green); font-weight: 600; text-decoration: none;
+}
+.back-link:hover { text-decoration: underline; }
 .idea-top { display: flex; justify-content: space-between; gap: 12px; }
-.idea-top h3 { margin: 0; font: 700 1.125rem var(--heading); }
 summary { font-weight: 600; cursor: pointer; }

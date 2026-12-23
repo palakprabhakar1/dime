@@ -1,21 +1,36 @@
+"use client";
+
 import { showDate, showPrice, showTime } from "../lib/format";
+import { useIdeas } from "./IdeasContext";
 
 // Shows the ideas the server picked. It never receives anyone's budget.
-export default function IdeaList({ ideas }) {
+export default function IdeaList() {
+  const { ideas } = useIdeas();
+
+  // This happens if someone refreshes or opens this screen first.
+  if (ideas === null) {
+    return (
+      <>
+        <h1>No ideas yet</h1>
+        <p className="lead">Add your preferences first, then create a hangout.</p>
+      </>
+    );
+  }
+
   if (ideas.length === 0) {
     return (
-      <div className="card">
-        <h2>No match yet</h2>
-        <p>Try another area, another day, or a longer time.</p>
-      </div>
+      <>
+        <h1>No match yet</h1>
+        <p className="lead">Try another area, another day, or a longer time.</p>
+      </>
     );
   }
 
   return (
     <>
-      <h2 className="ideas-title">
+      <h1>
         {ideas.length === 1 ? "1 idea" : `${ideas.length} ideas`} for your group
-      </h2>
+      </h1>
       <p className="note">
         Sample data: your friends Mihi and Kai, these places, and the prices are
         made up.
@@ -24,7 +39,7 @@ export default function IdeaList({ ideas }) {
       {ideas.map((idea) => (
         <div className="card" key={idea.id}>
           <div className="idea-top">
-            <h3>{idea.name}</h3>
+            <h2>{idea.name}</h2>
             <strong>{showPrice(idea.price)}</strong>
           </div>
           <p>{idea.about}</p>

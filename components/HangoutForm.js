@@ -1,10 +1,10 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { flushSync } from "react-dom";
+import { useRouter } from "next/navigation";
 import { findIdeas } from "../app/hangout/actions";
 import DayTimes from "./DayTimes";
-import IdeaList from "./IdeaList";
+import { useIdeas } from "./IdeasContext";
 import PickMany from "./PickMany";
 
 // Change this one number to raise or lower the biggest budget allowed.
@@ -29,23 +29,13 @@ export default function HangoutForm() {
   const [pickedAreas, setPickedAreas] = useState([]);
   const [pickedVibes, setPickedVibes] = useState([]);
 
-  // The ideas that came back, plus the answers they were made for.
-  const [result, setResult] = useState(null);
+  // Hands the ideas to the next screen, and takes you there.
+  const { setIdeas } = useIdeas();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
-  const resultArea = useRef(null);
   // Points at the "Almost there" pop-up, so we can open and close it.
   const popup = useRef(null);
-
-  const answers = {
-    budget: noPreference ? null : budget,
-    days,
-    areas: pickedAreas,
-    vibes: pickedVibes,
-  };
-  // Old ideas disappear when you change an answer, so they never look current.
-  const answersKey = JSON.stringify(answers);
-  const showIdeas = result?.answersKey === answersKey;
 
   // Everything still needed. Budget isn't here because it always has a value.
   const missing = [];
@@ -90,10 +80,14 @@ export default function HangoutForm() {
     setIsLoading(true);
     setError("");
     try {
-      const ideas = await findIdeas(answers);
-      // flushSync shows the ideas right away, so we can then scroll to them.
-      flushSync(() => setResult({ ideas, answersKey }));
-      resultArea.current.scrollIntoView({ block: "start" });
+      const ideas = await findIdeas({
+        budget: noPreference ? null : budget,
+        days,
+        areas: pickedAreas,
+        vibes: pickedVibes,
+      });
+      setIdeas(ideas);
+      router.push("/hangout/ideas");
     } catch {
       setError("Something went wrong. Please try again.");
     }
@@ -196,10 +190,6 @@ export default function HangoutForm() {
         >
           {isLoading ? "Finding ideas..." : "Create hangout"}
         </button>
-      </div>
-
-      <div className="stack ideas" ref={resultArea} aria-live="polite">
-        {showIdeas && <IdeaList ideas={result.ideas} />}
       </div>
 
       <dialog ref={popup} className="popup" aria-labelledby="popup-title">
