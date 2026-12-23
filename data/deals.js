@@ -1,0 +1,51 @@
+// Made-up sample deals. To add one, copy a { ... } block and change it.
+export const deals = [
+  {
+    id: 1,
+    name: "Corner Cup Coffee",
+    category: "Quick eats",
+    deal: "Buy one iced matcha, get one free",
+    price: 6,
+    miles: 0.2,
+  },
+  {
+    id: 2,
+    name: "Slice Stop Pizza",
+    category: "Quick eats",
+    deal: "$2 off any slice",
+    price: 4,
+    miles: 0.1,
+  },
+  {
+    id: 3,
+    name: "Noodle Night",
+    category: "Dine out",
+    deal: "Student dinner special",
+    price: 14,
+    miles: 0.6,
+  },
+  {
+    id: 4,
+    name: "Starlight Cinema",
+    category: "Entertainment",
+    deal: "Student tickets with ID",
+    price: 10,
+    miles: 0.5,
+  },
+  {
+    id: 5,
+    name: "Sunset Trail Hike",
+    category: "Activities",
+    deal: "Free group hike",
+    price: 0,
+    miles: 1.1,
+  },
+  {
+    id: 6,
+    name: "Froyo Central",
+    category: "Quick Eats",
+    deal: "Bring your own cup day!",
+    price: 9.50,
+    miles: 1.3,
+  },
+];
