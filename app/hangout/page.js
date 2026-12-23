@@ -6,7 +6,7 @@ export default function HangoutPage() {
   return (
     <div className="stack">
       <h1>Plan a hangout</h1>
-      <p className="lead">Set your budget, when you’re free, and where to go.</p>
+      <p className="lead">Set your budget, when you’re free, where to go, and the vibe.</p>
       <HangoutForm />
     </div>
   );

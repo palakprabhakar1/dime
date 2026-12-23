@@ -2,12 +2,14 @@
 
 import { useState } from "react";
 import DayTimes from "./DayTimes";
+import PickMany from "./PickMany";
 
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
 
-// To add an area, add it to this list.
+// To add an area or a vibe, add it to its list.
 const areas = ["Northside", "Southside", "Downtown", "Elmwood"];
+const vibes = ["Quick eats", "Outdoors", "Entertainment", "Dine out", "Activities"];
 
 export default function HangoutForm() {
   // The real budget: always a whole number from 0 to MAX_BUDGET.
@@ -20,8 +22,9 @@ export default function HangoutForm() {
   // The days you are free, each with its own list of time ranges.
   const [days, setDays] = useState([]);
 
-  // The areas you picked. It starts empty, so nothing is chosen for you.
+  // The areas and vibes you picked. They start empty, so nothing is chosen for you.
   const [pickedAreas, setPickedAreas] = useState([]);
+  const [pickedVibes, setPickedVibes] = useState([]);
 
   const tooHigh = Number(typed) > MAX_BUDGET;
 
@@ -45,15 +48,6 @@ export default function HangoutForm() {
   // When typing is finished, show the budget Dime will actually use.
   function finishTyping() {
     setTyped(String(budget));
-  }
-
-  // Clicking an area adds it to your list. Clicking it again takes it off.
-  function toggleArea(name) {
-    setPickedAreas(
-      pickedAreas.includes(name)
-        ? pickedAreas.filter((picked) => picked !== name)
-        : [...pickedAreas, name]
-    );
   }
 
   function handleSubmit(event) {
@@ -132,22 +126,18 @@ export default function HangoutForm() {
 
       <DayTimes days={days} setDays={setDays} />
 
-      <div className="card">
-        <h2 id="area-title">Where do you want to go?</h2>
-        <p>Pick any that work.</p>
-        <div className="filters" role="group" aria-labelledby="area-title">
-          {areas.map((name) => (
-            <button
-              key={name}
-              type="button"
-              aria-pressed={pickedAreas.includes(name)}
-              onClick={() => toggleArea(name)}
-            >
-              {name}
-            </button>
-          ))}
-        </div>
-      </div>
+      <PickMany
+        title="Where do you want to go?"
+        options={areas}
+        picked={pickedAreas}
+        setPicked={setPickedAreas}
+      />
+      <PickMany
+        title="What's the vibe?"
+        options={vibes}
+        picked={pickedVibes}
+        setPicked={setPickedVibes}
+      />
     </form>
   );
 }
