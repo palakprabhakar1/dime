@@ -11,6 +11,8 @@ export default function HangoutForm() {
   const [budget, setBudget] = useState(20);
   // What is in the typing box right now. It can be blank while someone types.
   const [typed, setTyped] = useState("20");
+  // True when any price is fine, so this person never lowers the group's limit.
+  const [noPreference, setNoPreference] = useState(false);
 
   // The days you are free, each with its own list of time ranges.
   const [days, setDays] = useState([]);
@@ -50,44 +52,63 @@ export default function HangoutForm() {
       <div className="card">
         <div className="budget-top">
           <h2>
-            <label htmlFor="budget">Your max budget</label>
+            {noPreference ? (
+              "Your max budget"
+            ) : (
+              <label htmlFor="budget">Your max budget</label>
+            )}
           </h2>
           <span className="badge">Only you see this</span>
         </div>
 
-        <div className="budget-amount">
-          <span aria-hidden="true">$</span>
-          <input
-            id="budget"
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={typed}
-            aria-describedby="budget-hint budget-privacy"
-            onChange={handleType}
-            onBlur={finishTyping}
-          />
-        </div>
-        <p id="budget-hint" role="status">
-          {tooHigh
-            ? `The most you can set is $${MAX_BUDGET}.`
-            : "Type an amount or use the slider."}
-        </p>
+        {/* The dollar amount is hidden when there is no preference. */}
+        {!noPreference && (
+          <>
+            <div className="budget-amount">
+              <span aria-hidden="true">$</span>
+              <input
+                id="budget"
+                type="text"
+                inputMode="decimal"
+                autoComplete="off"
+                value={typed}
+                aria-describedby="budget-hint budget-privacy"
+                onChange={handleType}
+                onBlur={finishTyping}
+              />
+            </div>
+            <p id="budget-hint" role="status">
+              {tooHigh
+                ? `The most you can set is $${MAX_BUDGET}.`
+                : "Type an amount or use the slider."}
+            </p>
 
-        <input
-          className="slider"
-          type="range"
-          min="0"
-          max={MAX_BUDGET}
-          value={budget}
-          aria-label="Max budget slider"
-          aria-valuetext={`$${budget}`}
-          onChange={handleSlide}
-        />
-        <div className="slider-ends" aria-hidden="true">
-          <span>$0</span>
-          <span>${MAX_BUDGET}</span>
-        </div>
+            <input
+              className="slider"
+              type="range"
+              min="0"
+              max={MAX_BUDGET}
+              value={budget}
+              aria-label="Max budget slider"
+              aria-valuetext={`$${budget}`}
+              onChange={handleSlide}
+            />
+            <div className="slider-ends" aria-hidden="true">
+              <span>$0</span>
+              <span>${MAX_BUDGET}</span>
+            </div>
+          </>
+        )}
+
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={noPreference}
+            onChange={(event) => setNoPreference(event.target.checked)}
+          />
+          No budget preference
+        </label>
+        {noPreference && <p>Any price works for you.</p>}
 
         <p className="note" id="budget-privacy">
           Dime never shows anyone&apos;s budget or the group&apos;s limit.
