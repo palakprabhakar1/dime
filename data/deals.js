@@ -43,7 +43,7 @@ export const deals = [
   {
     id: 6,
     name: "Froyo Central",
-    category: "Quick Eats",
+    category: "Quick eats",
     deal: "Bring your own cup day!",
     price: 9.50,
     miles: 1.3,

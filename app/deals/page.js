@@ -1,4 +1,4 @@
-import { deals } from "../../data/deals";
+import DealsList from "../../components/DealsList";
 
 export const metadata = { title: "Deals | Dime" };
 
@@ -7,17 +7,7 @@ export default function DealsPage() {
     <div className="stack">
       <h1>Deals near campus</h1>
       <p className="note">These are sample deals, not real offers.</p>
-
-      {deals.map((deal) => (
-        <div className="card" key={deal.id}>
-          <h2>{deal.name}</h2>
-          <p>{deal.deal}</p>
-          <p>
-            {deal.price === 0 ? "Free" : `$${deal.price}`} · {deal.miles} miles
-            · {deal.category}
-          </p>
-        </div>
-      ))}
+      <DealsList />
     </div>
   );
 }
