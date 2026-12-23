@@ -13,6 +13,10 @@ const tabs = [
 export default function BottomNav() {
   const currentPage = usePathname();
 
+  // "Plan" stays highlighted on screens inside it, like /hangout/ideas.
+  const isCurrent = (href) =>
+    currentPage === href || currentPage.startsWith(`${href}/`);
+
   return (
     <nav className="nav" aria-label="Main">
       <ul>
@@ -20,7 +24,7 @@ export default function BottomNav() {
           <li key={tab.href}>
             <Link
               href={tab.href}
-              aria-current={currentPage === tab.href ? "page" : undefined}
+              aria-current={isCurrent(tab.href) ? "page" : undefined}
             >
               {tab.label}
             </Link>

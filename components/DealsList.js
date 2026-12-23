@@ -2,14 +2,9 @@
 
 import { useState } from "react";
 import { deals } from "../data/deals";
+import { showPrice } from "../lib/format";
 
 const categories = ["All", "Quick eats", "Dine out", "Entertainment", "Activities"];
-
-function showPrice(price) {
-  if (price === 0) return "Free";
-  if (Number.isInteger(price)) return `$${price}`;
-  return `$${price.toFixed(2)}`;
-}
 
 export default function DealsList() {
   // Remembers which button was clicked. It starts on "All".
