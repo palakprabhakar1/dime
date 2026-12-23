@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import DayTimes from "./DayTimes";
 import PickMany from "./PickMany";
 
@@ -26,6 +27,17 @@ export default function HangoutForm() {
   const [pickedAreas, setPickedAreas] = useState([]);
   const [pickedVibes, setPickedVibes] = useState([]);
 
+  // Turns true once you press "Create hangout" with nothing missing.
+  const [isReady, setIsReady] = useState(false);
+  // Points at the "Almost there" pop-up, so we can open and close it.
+  const popup = useRef(null);
+
+  // Everything still needed. Budget isn't here because it always has a value.
+  const missing = [];
+  if (days.length === 0) missing.push("Add at least one day you're free.");
+  if (pickedAreas.length === 0) missing.push("Pick at least one area.");
+  if (pickedVibes.length === 0) missing.push("Pick at least one vibe.");
+
   const tooHigh = Number(typed) > MAX_BUDGET;
 
   function handleSlide(event) {
@@ -50,14 +62,23 @@ export default function HangoutForm() {
     setTyped(String(budget));
   }
 
-  function handleSubmit(event) {
-    // Stops Enter from reloading the page. "Create hangout" comes in step 5.
-    event.preventDefault();
-    finishTyping();
+  // Pressing Enter in the budget box finishes typing.
+  function handleBudgetKey(event) {
+    if (event.key === "Enter") finishTyping();
+  }
+
+  function handleCreate(event) {
+    if (missing.length > 0) {
+      popup.current.showModal();
+      return;
+    }
+    // flushSync shows the message right away, so we can then scroll to fit it.
+    flushSync(() => setIsReady(true));
+    event.currentTarget.scrollIntoView({ block: "nearest" });
   }
 
   return (
-    <form className="stack" onSubmit={handleSubmit}>
+    <form className="stack" onSubmit={(event) => event.preventDefault()}>
       <div className="card">
         <div className="budget-top">
           <h2>
@@ -84,6 +105,7 @@ export default function HangoutForm() {
                 aria-describedby="budget-hint budget-privacy"
                 onChange={handleType}
                 onBlur={finishTyping}
+                onKeyDown={handleBudgetKey}
               />
             </div>
             <p id="budget-hint" role="status">
@@ -138,6 +160,40 @@ export default function HangoutForm() {
         picked={pickedVibes}
         setPicked={setPickedVibes}
       />
+
+      <div>
+        <div role="status" className="form-status">
+          {isReady && missing.length === 0 && (
+            <p className="note">You&apos;re all set! Sample ideas are coming soon.</p>
+          )}
+        </div>
+        <button
+          type="button"
+          className="button"
+          onClick={handleCreate}
+        >
+          Create hangout
+        </button>
+      </div>
+
+      <dialog ref={popup} className="popup" aria-labelledby="popup-title">
+        <div className="popup-top">
+          <h2 id="popup-title">Almost there</h2>
+          <button
+            type="button"
+            className="text-button"
+            aria-label="Close"
+            onClick={() => popup.current.close()}
+          >
+            ✕
+          </button>
+        </div>
+        <ul>
+          {missing.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </dialog>
     </form>
   );
 }
