@@ -2,7 +2,9 @@
 
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { findIdeas } from "../app/hangout/actions";
 import DayTimes from "./DayTimes";
+import IdeaList from "./IdeaList";
 import PickMany from "./PickMany";
 
 // Change this one number to raise or lower the biggest budget allowed.
@@ -27,10 +29,23 @@ export default function HangoutForm() {
   const [pickedAreas, setPickedAreas] = useState([]);
   const [pickedVibes, setPickedVibes] = useState([]);
 
-  // Turns true once you press "Create hangout" with nothing missing.
-  const [isReady, setIsReady] = useState(false);
+  // The ideas that came back, plus the answers they were made for.
+  const [result, setResult] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
+  const resultArea = useRef(null);
   // Points at the "Almost there" pop-up, so we can open and close it.
   const popup = useRef(null);
+
+  const answers = {
+    budget: noPreference ? null : budget,
+    days,
+    areas: pickedAreas,
+    vibes: pickedVibes,
+  };
+  // Old ideas disappear when you change an answer, so they never look current.
+  const answersKey = JSON.stringify(answers);
+  const showIdeas = result?.answersKey === answersKey;
 
   // Everything still needed. Budget isn't here because it always has a value.
   const missing = [];
@@ -67,14 +82,22 @@ export default function HangoutForm() {
     if (event.key === "Enter") finishTyping();
   }
 
-  function handleCreate(event) {
+  async function handleCreate() {
     if (missing.length > 0) {
       popup.current.showModal();
       return;
     }
-    // flushSync shows the message right away, so we can then scroll to fit it.
-    flushSync(() => setIsReady(true));
-    event.currentTarget.scrollIntoView({ block: "nearest" });
+    setIsLoading(true);
+    setError("");
+    try {
+      const ideas = await findIdeas(answers);
+      // flushSync shows the ideas right away, so we can then scroll to them.
+      flushSync(() => setResult({ ideas, answersKey }));
+      resultArea.current.scrollIntoView({ block: "start" });
+    } catch {
+      setError("Something went wrong. Please try again.");
+    }
+    setIsLoading(false);
   }
 
   return (
@@ -163,17 +186,20 @@ export default function HangoutForm() {
 
       <div>
         <div role="status" className="form-status">
-          {isReady && missing.length === 0 && (
-            <p className="note">You&apos;re all set! Sample ideas are coming soon.</p>
-          )}
+          {error && <p className="note">{error}</p>}
         </div>
         <button
           type="button"
           className="button"
+          disabled={isLoading}
           onClick={handleCreate}
         >
-          Create hangout
+          {isLoading ? "Finding ideas..." : "Create hangout"}
         </button>
+      </div>
+
+      <div className="stack ideas" ref={resultArea} aria-live="polite">
+        {showIdeas && <IdeaList ideas={result.ideas} />}
       </div>
 
       <dialog ref={popup} className="popup" aria-labelledby="popup-title">

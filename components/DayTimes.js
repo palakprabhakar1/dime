@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { showDate, showTime } from "../lib/format";
 
 // Times are counted in hours from midnight, so 13.5 means 1:30 PM.
 // Going past 24 means after midnight: 26 is 2 AM the next morning.
@@ -10,22 +11,6 @@ const LAST_TIME = 26;
 // Every half hour from FIRST_TIME to LAST_TIME.
 const times = [];
 for (let time = FIRST_TIME; time <= LAST_TIME; time += 0.5) times.push(time);
-
-function showTime(time) {
-  const hour = Math.floor(time) % 24;
-  const minutes = time % 1 === 0 ? "00" : "30";
-  return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
-}
-
-// Turns "2026-12-26" into "Sat, Dec 26".
-function showDate(date) {
-  const [year, month, day] = date.split("-").map(Number);
-  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
-    day: "numeric",
-  });
-}
 
 // Today's date in the same "2026-12-26" style the date picker uses.
 function getToday() {
