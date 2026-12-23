@@ -6,6 +6,9 @@ import DayTimes from "./DayTimes";
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
 
+// To add an area, add it to this list.
+const areas = ["Northside", "Southside", "Downtown", "Elmwood"];
+
 export default function HangoutForm() {
   // The real budget: always a whole number from 0 to MAX_BUDGET.
   const [budget, setBudget] = useState(20);
@@ -16,6 +19,9 @@ export default function HangoutForm() {
 
   // The days you are free, each with its own list of time ranges.
   const [days, setDays] = useState([]);
+
+  // The areas you picked. It starts empty, so nothing is chosen for you.
+  const [pickedAreas, setPickedAreas] = useState([]);
 
   const tooHigh = Number(typed) > MAX_BUDGET;
 
@@ -39,6 +45,15 @@ export default function HangoutForm() {
   // When typing is finished, show the budget Dime will actually use.
   function finishTyping() {
     setTyped(String(budget));
+  }
+
+  // Clicking an area adds it to your list. Clicking it again takes it off.
+  function toggleArea(name) {
+    setPickedAreas(
+      pickedAreas.includes(name)
+        ? pickedAreas.filter((picked) => picked !== name)
+        : [...pickedAreas, name]
+    );
   }
 
   function handleSubmit(event) {
@@ -116,6 +131,23 @@ export default function HangoutForm() {
       </div>
 
       <DayTimes days={days} setDays={setDays} />
+
+      <div className="card">
+        <h2 id="area-title">Where do you want to go?</h2>
+        <p>Pick any that work.</p>
+        <div className="filters" role="group" aria-labelledby="area-title">
+          {areas.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={pickedAreas.includes(name)}
+              onClick={() => toggleArea(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
     </form>
   );
 }

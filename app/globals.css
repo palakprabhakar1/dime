@@ -89,6 +89,8 @@ a { color: inherit; }
   background: var(--green); border-color: var(--green); color: white;
 }
 
+.card .filters { margin-top: 16px; }
+
 /* Budget slider */
 .budget-top {
   display: flex; flex-wrap: wrap; align-items: center;
