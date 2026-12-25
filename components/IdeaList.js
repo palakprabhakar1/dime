@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { showDate, showPrice, showTime } from "../lib/format";
+import GroupStatus from "./GroupStatus";
 import { useIdeas } from "./IdeasContext";
 
 // Shows the ideas the server picked. It never receives anyone's budget.
-export default function IdeaList() {
+export default function IdeaList({ friends }) {
   // The order of this list is your ranking: the first idea is your favorite.
   const { ideas, setIdeas, isDone, setIsDone } = useIdeas();
   // Read aloud by screen readers after each move.
@@ -52,6 +53,7 @@ export default function IdeaList() {
 
   return (
     <>
+      <GroupStatus friends={friends} showStatus={ideas.length > 1} />
       <h1>
         {ideas.length === 1 ? "1 idea" : `${ideas.length} ideas`} for your group
       </h1>
@@ -65,6 +67,7 @@ export default function IdeaList() {
       <p className="note">
         Sample data: your friends User 1 and User 2, these places, and the prices
         are made up.
+        {ideas.length > 1 && " User 2 finishes ranking a few seconds after you."}
       </p>
       <p className="sr-only" role="status">
         {message}

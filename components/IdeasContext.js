@@ -11,8 +11,28 @@ export function IdeasProvider({ children }) {
   // true after "I'm done ranking" is pressed, which locks the order.
   const [isDone, setIsDone] = useState(false);
 
+  // true once your sample friends have all finished ranking too.
+  const [friendsDone, setFriendsDone] = useState(false);
+
+  // New ideas need a new ranking, so everyone starts over.
+  function startRanking(newIdeas) {
+    setIdeas(newIdeas);
+    setIsDone(false);
+    setFriendsDone(false);
+  }
+
   return (
-    <IdeasContext value={{ ideas, setIdeas, isDone, setIsDone }}>
+    <IdeasContext
+      value={{
+        ideas,
+        setIdeas,
+        isDone,
+        setIsDone,
+        friendsDone,
+        setFriendsDone,
+        startRanking,
+      }}
+    >
       {children}
     </IdeasContext>
   );
