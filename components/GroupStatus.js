@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent } from "react";
 import { useIdeas } from "./IdeasContext";
-import People from "./People";
+import { getInitials } from "./People";
 
 // Everyone in the hangout, and whether they're done ranking.
 export default function GroupStatus({ friends, showStatus, onEveryoneDone }) {
@@ -32,16 +32,25 @@ export default function GroupStatus({ friends, showStatus, onEveryoneDone }) {
 
   return (
     <section className="group" aria-label="Who's in this hangout">
-      <People
-        people={showStatus ? people : people.map(({ name }) => ({ name }))}
-      />
-      {showStatus && (
-        <p role="status">
-          {doneCount === people.length
+      <ul>
+        {people.map(({ name, done }) => (
+          <li key={name} className={showStatus && done ? "avatar done" : "avatar"}>
+            <span aria-hidden="true">{getInitials(name)}</span>
+            {/* The color shows who is done, so say it in words too. */}
+            <span className="sr-only">
+              {name}
+              {showStatus && (done ? ", done" : ", still ranking")}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p role="status">
+        {!showStatus
+          ? `${people.length} people in this hangout`
+          : doneCount === people.length
             ? "Everyone's done ranking!"
             : `${doneCount} of ${people.length} done ranking`}
-        </p>
-      )}
+      </p>
     </section>
   );
 }

@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import NavIcon from "./NavIcon";
 
-// To add a tab, add a line here.
+// To add a tab, add a line here and a drawing in NavIcon.js.
 const tabs = [
-  { href: "/", label: "Home" },
-  { href: "/hangout", label: "Plan" },
-  { href: "/deals", label: "Deals" },
-  { href: "/profile", label: "Profile" },
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/hangout", label: "Plan", icon: "plan" },
+  { href: "/deals", label: "Deals", icon: "deals" },
+  { href: "/profile", label: "Profile", icon: "profile" },
 ];
 
 export default function BottomNav() {
@@ -27,6 +28,7 @@ export default function BottomNav() {
               href={tab.href}
               aria-current={isCurrent(tab.href) ? "page" : undefined}
             >
+              <NavIcon name={tab.icon} />
               {tab.label}
             </Link>
           </li>

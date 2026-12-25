@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { deals } from "../data/deals";
-import { showPrice } from "../lib/format";
+import PriceCoin from "./PriceCoin";
 
 const categories = ["All", "Quick eats", "Dine out", "Entertainment", "Activities"];
 
@@ -32,11 +32,15 @@ export default function DealsList() {
 
       {visibleDeals.map((deal) => (
         <div className="card" key={deal.id}>
-          <h2>{deal.name}</h2>
-          <p>{deal.deal}</p>
-          <p>
-            {showPrice(deal.price)} · {deal.miles} miles · {deal.category}
-          </p>
+          <div className="place-row">
+            <div>
+              <h2 className="place">{deal.name}</h2>
+              <p className="tags">{deal.category}</p>
+              <p>{deal.deal}</p>
+              <p>{deal.miles} miles away</p>
+            </div>
+            <PriceCoin price={deal.price} />
+          </div>
         </div>
       ))}
     </>

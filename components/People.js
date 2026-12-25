@@ -1,5 +1,5 @@
 // "User 1" becomes "U1". Profile photos can replace these later.
-function getInitials(name) {
+export function getInitials(name) {
   return name
     .split(" ")
     .map((word) => word[0])

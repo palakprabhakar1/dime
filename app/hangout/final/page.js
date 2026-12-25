@@ -9,11 +9,13 @@ export default function FinalPage() {
   const names = ["You", ...sampleFriends.map((friend) => friend.name)];
 
   return (
-    <div className="stack">
-      <Link href="/hangout/ideas" className="back-link">
-        <span aria-hidden="true">←</span> Back to the ideas
-      </Link>
+    <>
+      <div className="top">
+        <Link href="/hangout/ideas" className="back-link">
+          <span aria-hidden="true">←</span> Back to the ideas
+        </Link>
+      </div>
       <FinalPlan names={names} />
-    </div>
+    </>
   );
 }

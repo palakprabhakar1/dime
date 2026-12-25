@@ -12,11 +12,13 @@ export default function IdeasPage() {
   }));
 
   return (
-    <div className="stack">
-      <Link href="/hangout" className="back-link">
-        <span aria-hidden="true">←</span> Edit my preferences
-      </Link>
+    <>
+      <div className="top">
+        <Link href="/hangout" className="back-link">
+          <span aria-hidden="true">←</span> Edit my preferences
+        </Link>
+      </div>
       <IdeaList friends={friends} />
-    </div>
+    </>
   );
 }

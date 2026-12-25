@@ -1,9 +1,9 @@
 // This file wraps every page: fonts, logo, and bottom navigation.
 import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "./globals.css";
-import Link from "next/link";
 import BottomNav from "../components/BottomNav";
+import Logo from "../components/Logo";
 
 export const metadata = {
   title: "Dime",
@@ -15,10 +15,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <div className="app">
-          <Link href="/" className="logo">
-            <span aria-hidden="true" />
-            dime
-          </Link>
+          <Logo />
           <main>{children}</main>
         </div>
         <BottomNav />
