@@ -14,11 +14,15 @@ export function IdeasProvider({ children }) {
   // true once your sample friends have all finished ranking too.
   const [friendsDone, setFriendsDone] = useState(false);
 
+  // The group's winners and points. null until everyone is done ranking.
+  const [result, setResult] = useState(null);
+
   // New ideas need a new ranking, so everyone starts over.
   function startRanking(newIdeas) {
     setIdeas(newIdeas);
     setIsDone(false);
     setFriendsDone(false);
+    setResult(null);
   }
 
   return (
@@ -30,6 +34,8 @@ export function IdeasProvider({ children }) {
         setIsDone,
         friendsDone,
         setFriendsDone,
+        result,
+        setResult,
         startRanking,
       }}
     >

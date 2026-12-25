@@ -173,12 +173,12 @@ button.button { width: 100%; border: 0; font: 600 1rem var(--body); cursor: poin
 summary { font-weight: 600; cursor: pointer; }
 
 /* Everyone in the hangout */
-.group ul { display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; list-style: none; }
-.group li {
+.people { display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.people li {
   display: grid; justify-items: center; min-width: 64px;
   color: var(--muted); font-size: 0.875rem;
 }
-.group strong { margin-top: 6px; color: var(--ink); }
+.people strong { margin-top: 6px; color: var(--ink); }
 .group p { margin-top: 12px; color: var(--green); font-weight: 600; }
 .avatar {
   display: grid; place-items: center; width: 52px; height: 52px;
@@ -186,6 +186,16 @@ summary { font-weight: 600; cursor: pointer; }
   background: var(--card); color: var(--green); font: 700 1.125rem var(--heading);
 }
 .avatar.done { background: var(--green); color: white; }
+
+/* Final hangout */
+.winner { border: 2px solid var(--green); }
+.winner h2 { font-size: 1.5rem; }
+.winner dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 16px 0 0; }
+.winner dt { color: var(--muted); }
+.winner dd { margin: 0; font-weight: 600; text-align: right; }
+.card .people { margin-top: 12px; }
+.scores { display: grid; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+.scores li { display: flex; justify-content: space-between; gap: 12px; }
 
 /* Ranking arrows */
 .rank {

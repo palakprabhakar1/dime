@@ -2,6 +2,7 @@
 
 // "use server" means this runs on the server, not in anyone's browser.
 import { pickIdeas } from "../../lib/pickIdeas";
+import { pickWinners, sampleRanking } from "../../lib/pickWinners";
 import { sampleFriends } from "../../data/sampleFriends";
 import { sampleIdeas } from "../../data/sampleIdeas";
 
@@ -32,4 +33,22 @@ function isValid(answers) {
 export async function findIdeas(answers) {
   if (!isValid(answers)) throw new Error("Those answers don't look right.");
   return pickIdeas({ answers, friends: sampleFriends, ideas: sampleIdeas });
+}
+
+// Takes your ranking (idea ids, favorite first) and adds your friends' votes.
+export async function findWinners(ranking) {
+  const isRanking =
+    Array.isArray(ranking) && ranking.length >= 1 && ranking.length <= 3;
+  const ideas = isRanking
+    ? sampleIdeas.filter((idea) => ranking.includes(idea.id))
+    : [];
+  // This also catches repeated ids and ids that don't exist.
+  if (!isRanking || ideas.length !== ranking.length) {
+    throw new Error("That ranking doesn't look right.");
+  }
+
+  const friendRankings = sampleFriends.map((friend) =>
+    sampleRanking(friend, ideas)
+  );
+  return pickWinners([ranking, ...friendRankings]);
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { findWinners } from "../app/hangout/actions";
 import { showDate, showPrice, showTime } from "../lib/format";
 import GroupStatus from "./GroupStatus";
 import { useIdeas } from "./IdeasContext";
@@ -8,7 +10,11 @@ import { useIdeas } from "./IdeasContext";
 // Shows the ideas the server picked. It never receives anyone's budget.
 export default function IdeaList({ friends }) {
   // The order of this list is your ranking: the first idea is your favorite.
-  const { ideas, setIdeas, isDone, setIsDone } = useIdeas();
+  const { ideas, setIdeas, isDone, setIsDone, friendsDone, setResult } =
+    useIdeas();
+  const router = useRouter();
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState("");
   // Read aloud by screen readers after each move.
   const [message, setMessage] = useState("");
 
@@ -24,8 +30,25 @@ export default function IdeaList({ friends }) {
     setMessage(`${ideas[index].name} is now number ${target + 1}.`);
   }
 
+  // Adds up everyone's votes, then opens the final page.
+  async function showFinal() {
+    if (isLoading) return;
+    setIsLoading(true);
+    setError("");
+    try {
+      setResult(await findWinners(ideas.map((idea) => idea.id)));
+      router.push("/hangout/final");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    }
+    setIsLoading(false);
+  }
+
   // Locks the order, or unlocks it if you change your mind.
   function toggleDone() {
+    if (isLoading) return;
+    if (isDone) setResult(null); // The old result no longer counts.
+    else if (friendsDone) showFinal(); // You were the last one left.
     setIsDone(!isDone);
     setMessage(
       isDone ? "You can change your ranking now." : "Your ranking is locked in."
@@ -53,7 +76,11 @@ export default function IdeaList({ friends }) {
 
   return (
     <>
-      <GroupStatus friends={friends} showStatus={ideas.length > 1} />
+      <GroupStatus
+        friends={friends}
+        showStatus={ideas.length > 1}
+        onEveryoneDone={showFinal}
+      />
       <h1>
         {ideas.length === 1 ? "1 idea" : `${ideas.length} ideas`} for your group
       </h1>
@@ -116,6 +143,17 @@ export default function IdeaList({ friends }) {
         </div>
       ))}
 
+      {error && (
+        <p className="note" role="alert">
+          {error}
+        </p>
+      )}
+      {/* With only one idea there is nothing to rank, so you can go right on. */}
+      {(ideas.length === 1 || (isDone && friendsDone)) && (
+        <button type="button" className="button" onClick={showFinal}>
+          {isLoading ? "Adding up the votes…" : "See the final hangout"}
+        </button>
+      )}
       {ideas.length > 1 && (
         <div className="done-ranking">
           {isDone && <p className="done-message">✓ Your ranking is locked in</p>}
