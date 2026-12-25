@@ -8,7 +8,40 @@ const IdeasContext = createContext(null);
 export function IdeasProvider({ children }) {
   // null means nobody has pressed "Create hangout" yet.
   const [ideas, setIdeas] = useState(null);
-  return <IdeasContext value={{ ideas, setIdeas }}>{children}</IdeasContext>;
+  // true after "I'm done ranking" is pressed, which locks the order.
+  const [isDone, setIsDone] = useState(false);
+
+  // true once your sample friends have all finished ranking too.
+  const [friendsDone, setFriendsDone] = useState(false);
+
+  // The group's winners and points. null until everyone is done ranking.
+  const [result, setResult] = useState(null);
+
+  // New ideas need a new ranking, so everyone starts over.
+  function startRanking(newIdeas) {
+    setIdeas(newIdeas);
+    setIsDone(false);
+    setFriendsDone(false);
+    setResult(null);
+  }
+
+  return (
+    <IdeasContext
+      value={{
+        ideas,
+        setIdeas,
+        isDone,
+        setIsDone,
+        friendsDone,
+        setFriendsDone,
+        result,
+        setResult,
+        startRanking,
+      }}
+    >
+      {children}
+    </IdeasContext>
+  );
 }
 
 export function useIdeas() {
