@@ -143,6 +143,13 @@ export default function IdeaList({ friends }) {
         </div>
       ))}
 
+      {/* Never suggest a bigger budget here: it would hint at someone's limit. */}
+      {ideas.length < 3 && (
+        <p className="lead">
+          Want more ideas? Try another area, another day, or a longer time.
+        </p>
+      )}
+
       {error && (
         <p className="note" role="alert">
           {error}
