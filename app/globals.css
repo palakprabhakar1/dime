@@ -189,6 +189,13 @@ summary { font-weight: 600; cursor: pointer; }
   cursor: default;
 }
 
+/* "I'm done ranking" button */
+.done-message { margin-bottom: 12px; color: var(--green); font-weight: 600; text-align: center; }
+button.outline {
+  border: 1px solid var(--green); background: var(--card); color: var(--green);
+}
+button.outline:hover { background: var(--mint); }
+
 /* Hidden on screen, but still read aloud by screen readers */
 .sr-only {
   position: absolute; width: 1px; height: 1px;

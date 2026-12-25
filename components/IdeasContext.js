@@ -8,7 +8,14 @@ const IdeasContext = createContext(null);
 export function IdeasProvider({ children }) {
   // null means nobody has pressed "Create hangout" yet.
   const [ideas, setIdeas] = useState(null);
-  return <IdeasContext value={{ ideas, setIdeas }}>{children}</IdeasContext>;
+  // true after "I'm done ranking" is pressed, which locks the order.
+  const [isDone, setIsDone] = useState(false);
+
+  return (
+    <IdeasContext value={{ ideas, setIdeas, isDone, setIsDone }}>
+      {children}
+    </IdeasContext>
+  );
 }
 
 export function useIdeas() {

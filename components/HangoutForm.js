@@ -30,7 +30,7 @@ export default function HangoutForm() {
   const [pickedVibes, setPickedVibes] = useState([]);
 
   // Hands the ideas to the next screen, and takes you there.
-  const { setIdeas } = useIdeas();
+  const { setIdeas, setIsDone } = useIdeas();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -87,6 +87,7 @@ export default function HangoutForm() {
         vibes: pickedVibes,
       });
       setIdeas(ideas);
+      setIsDone(false); // New ideas need a new ranking.
       router.push("/hangout/ideas");
     } catch {
       setError("Something went wrong. Please try again.");

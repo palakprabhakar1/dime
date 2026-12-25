@@ -7,7 +7,7 @@ import { useIdeas } from "./IdeasContext";
 // Shows the ideas the server picked. It never receives anyone's budget.
 export default function IdeaList() {
   // The order of this list is your ranking: the first idea is your favorite.
-  const { ideas, setIdeas } = useIdeas();
+  const { ideas, setIdeas, isDone, setIsDone } = useIdeas();
   // Read aloud by screen readers after each move.
   const [message, setMessage] = useState("");
 
@@ -21,6 +21,14 @@ export default function IdeaList() {
     [next[index], next[target]] = [next[target], next[index]];
     setIdeas(next);
     setMessage(`${ideas[index].name} is now number ${target + 1}.`);
+  }
+
+  // Locks the order, or unlocks it if you change your mind.
+  function toggleDone() {
+    setIsDone(!isDone);
+    setMessage(
+      isDone ? "You can change your ranking now." : "Your ranking is locked in."
+    );
   }
 
   // This happens if someone refreshes or opens this screen first.
@@ -49,8 +57,9 @@ export default function IdeaList() {
       </h1>
       {ideas.length > 1 && (
         <p className="lead">
-          Use the arrows to put your favorite first. Dime&apos;s order is just a
-          starting point.
+          {isDone
+            ? "Your ranking is locked in. Your favorite is at the top."
+            : "Use the arrows to put your favorite first. Dime's order is just a starting point."}
         </p>
       )}
       <p className="note">
@@ -79,28 +88,43 @@ export default function IdeaList() {
           {ideas.length > 1 && (
             <div className="rank">
               <span className="badge">Your #{index + 1}</span>
-              <div className="rank-arrows">
-                <button
-                  type="button"
-                  aria-label={`Move ${idea.name} up`}
-                  aria-disabled={index === 0}
-                  onClick={() => move(index, -1)}
-                >
-                  ↑
-                </button>
-                <button
-                  type="button"
-                  aria-label={`Move ${idea.name} down`}
-                  aria-disabled={index === ideas.length - 1}
-                  onClick={() => move(index, 1)}
-                >
-                  ↓
-                </button>
-              </div>
+              {!isDone && (
+                <div className="rank-arrows">
+                  <button
+                    type="button"
+                    aria-label={`Move ${idea.name} up`}
+                    aria-disabled={index === 0}
+                    onClick={() => move(index, -1)}
+                  >
+                    ↑
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Move ${idea.name} down`}
+                    aria-disabled={index === ideas.length - 1}
+                    onClick={() => move(index, 1)}
+                  >
+                    ↓
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </div>
       ))}
+
+      {ideas.length > 1 && (
+        <div className="done-ranking">
+          {isDone && <p className="done-message">✓ Your ranking is locked in</p>}
+          <button
+            type="button"
+            className={isDone ? "button outline" : "button"}
+            onClick={toggleDone}
+          >
+            {isDone ? "Change my ranking" : "I'm done ranking"}
+          </button>
+        </div>
+      )}
 
       <details className="card">
         <summary>How did Dime pick these?</summary>
