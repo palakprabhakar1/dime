@@ -8,6 +8,7 @@ const tabs = [
   { href: "/", label: "Home" },
   { href: "/hangout", label: "Plan" },
   { href: "/deals", label: "Deals" },
+  { href: "/profile", label: "Profile" },
 ];
 
 export default function BottomNav() {

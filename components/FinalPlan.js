@@ -1,8 +1,9 @@
 "use client";
 
-import { showDate, showPrice, showTime } from "../lib/format";
 import { useIdeas } from "./IdeasContext";
 import People from "./People";
+import PlanCard from "./PlanCard";
+import SaveButton from "./SaveButton";
 
 // The group's winning plan, once everyone is done ranking.
 export default function FinalPlan({ names }) {
@@ -28,31 +29,16 @@ export default function FinalPlan({ names }) {
       <h1>{isTie ? "It's a tie!" : "It's a plan!"}</h1>
       <p className="lead">
         {isTie
-          ? "Your group liked these equally, so any of them works."
+          ? "Your group liked these equally, so save the one you want to do."
           : wasRanked
             ? "This is your group's favorite."
             : "This is the one idea that fits everyone."}
       </p>
 
       {winners.map((idea) => (
-        <div className="card winner" key={idea.id}>
-          <h2>{idea.name}</h2>
-          <p>{idea.about}</p>
-          <dl>
-            <dt>Day</dt>
-            <dd>{showDate(idea.date)}</dd>
-            <dt>Time</dt>
-            <dd>
-              {showTime(idea.start)} to {showTime(idea.end)}
-            </dd>
-            <dt>Area</dt>
-            <dd>{idea.area}</dd>
-            <dt>Vibe</dt>
-            <dd>{idea.vibe}</dd>
-            <dt>Per person</dt>
-            <dd>{showPrice(idea.price)}</dd>
-          </dl>
-        </div>
+        <PlanCard plan={idea} className="card winner" key={idea.id}>
+          <SaveButton plan={{ ...idea, people: names }} />
+        </PlanCard>
       ))}
 
       <div className="card">

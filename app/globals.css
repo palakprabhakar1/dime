@@ -190,12 +190,21 @@ summary { font-weight: 600; cursor: pointer; }
 /* Final hangout */
 .winner { border: 2px solid var(--green); }
 .winner h2 { font-size: 1.5rem; }
-.winner dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 16px 0 0; }
-.winner dt { color: var(--muted); }
-.winner dd { margin: 0; font-weight: 600; text-align: right; }
+.plan-details { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 16px 0 0; }
+.plan-details dt { color: var(--muted); }
+.plan-details dd { margin: 0; font-weight: 600; text-align: right; }
 .card .people { margin-top: 12px; }
 .scores { display: grid; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
 .scores li { display: flex; justify-content: space-between; gap: 12px; }
+
+/* Saved hangouts */
+.save { margin-top: 16px; }
+.card .save p { margin-bottom: 8px; color: var(--green); font-weight: 600; text-align: center; }
+.card .save p:empty { margin: 0; }
+.card .plan-details + p { margin-top: 12px; }
+.stack > [role="status"]:empty { margin-bottom: -20px; }
+.card > .button, .card > .text-button { margin-top: 12px; }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* Ranking arrows */
 .rank {
@@ -216,10 +225,10 @@ summary { font-weight: 600; cursor: pointer; }
 
 /* "I'm done ranking" button */
 .done-message { margin-bottom: 12px; color: var(--green); font-weight: 600; text-align: center; }
-button.outline {
+.button.outline {
   border: 1px solid var(--green); background: var(--card); color: var(--green);
 }
-button.outline:hover { background: var(--mint); }
+.button.outline:hover { background: var(--mint); }
 
 /* Hidden on screen, but still read aloud by screen readers */
 .sr-only {
