@@ -1,11 +1,27 @@
 "use client";
 
+import { useState } from "react";
 import { showDate, showPrice, showTime } from "../lib/format";
 import { useIdeas } from "./IdeasContext";
 
 // Shows the ideas the server picked. It never receives anyone's budget.
 export default function IdeaList() {
-  const { ideas } = useIdeas();
+  // The order of this list is your ranking: the first idea is your favorite.
+  const { ideas, setIdeas } = useIdeas();
+  // Read aloud by screen readers after each move.
+  const [message, setMessage] = useState("");
+
+  // Swaps an idea with its neighbor. A step of -1 is up and 1 is down.
+  function move(index, step) {
+    const target = index + step;
+    // The first idea can't go up, and the last can't go down.
+    if (target < 0 || target >= ideas.length) return;
+
+    const next = [...ideas];
+    [next[index], next[target]] = [next[target], next[index]];
+    setIdeas(next);
+    setMessage(`${ideas[index].name} is now number ${target + 1}.`);
+  }
 
   // This happens if someone refreshes or opens this screen first.
   if (ideas === null) {
@@ -31,12 +47,21 @@ export default function IdeaList() {
       <h1>
         {ideas.length === 1 ? "1 idea" : `${ideas.length} ideas`} for your group
       </h1>
+      {ideas.length > 1 && (
+        <p className="lead">
+          Use the arrows to put your favorite first. Dime&apos;s order is just a
+          starting point.
+        </p>
+      )}
       <p className="note">
         Sample data: your friends User 1 and User 2, these places, and the prices
         are made up.
       </p>
+      <p className="sr-only" role="status">
+        {message}
+      </p>
 
-      {ideas.map((idea) => (
+      {ideas.map((idea, index) => (
         <div className="card" key={idea.id}>
           <div className="idea-top">
             <h2>{idea.name}</h2>
@@ -50,6 +75,30 @@ export default function IdeaList() {
             Everyone&apos;s free {showDate(idea.date)}, {showTime(idea.start)} to{" "}
             {showTime(idea.end)}
           </p>
+
+          {ideas.length > 1 && (
+            <div className="rank">
+              <span className="badge">Your #{index + 1}</span>
+              <div className="rank-arrows">
+                <button
+                  type="button"
+                  aria-label={`Move ${idea.name} up`}
+                  aria-disabled={index === 0}
+                  onClick={() => move(index, -1)}
+                >
+                  ↑
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Move ${idea.name} down`}
+                  aria-disabled={index === ideas.length - 1}
+                  onClick={() => move(index, 1)}
+                >
+                  ↓
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       ))}
 

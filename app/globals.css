@@ -171,3 +171,26 @@ button.button { width: 100%; border: 0; font: 600 1rem var(--body); cursor: poin
 .back-link:hover { text-decoration: underline; }
 .idea-top { display: flex; justify-content: space-between; gap: 12px; }
 summary { font-weight: 600; cursor: pointer; }
+
+/* Ranking arrows */
+.rank {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.rank-arrows { display: flex; gap: 8px; }
+.rank-arrows button {
+  width: 44px; height: 44px; border: 1px solid var(--muted); border-radius: 12px;
+  background: var(--card); color: var(--green);
+  font: 600 1.25rem var(--body); cursor: pointer;
+}
+.rank-arrows button:hover { background: var(--mint); }
+.rank-arrows button[aria-disabled="true"] {
+  border-color: var(--line); background: var(--card); color: var(--line);
+  cursor: default;
+}
+
+/* Hidden on screen, but still read aloud by screen readers */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
