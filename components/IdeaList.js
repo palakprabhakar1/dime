@@ -32,8 +32,8 @@ export default function IdeaList() {
         {ideas.length === 1 ? "1 idea" : `${ideas.length} ideas`} for your group
       </h1>
       <p className="note">
-        Sample data: your friends Mihi and Kai, these places, and the prices are
-        made up.
+        Sample data: your friends User 1 and User 2, these places, and the prices
+        are made up.
       </p>
 
       {ideas.map((idea) => (

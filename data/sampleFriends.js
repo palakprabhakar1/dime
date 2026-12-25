@@ -6,14 +6,14 @@ import "server-only";
 // Times are hours from midnight, so 23 is 11 PM and 26 is 2 AM the next morning.
 export const sampleFriends = [
   {
-    name: "Mihi",
+    name: "User 1",
     budget: 15,
     weekday: { start: 15, end: 23 },
     weekend: { start: 10, end: 24 },
     vibes: ["Quick eats", "Outdoors"],
   },
   {
-    name: "Kai",
+    name: "User 2",
     budget: 30,
     weekday: { start: 12, end: 24 },
     weekend: { start: 11, end: 26 },
