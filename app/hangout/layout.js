@@ -1,6 +1,12 @@
 import { IdeasProvider } from "../../components/IdeasContext";
+import Progress from "../../components/Progress";
 
-// Wraps both hangout screens, so the form can hand its ideas to the next one.
+// Wraps every hangout screen, so they share ideas and the progress bar.
 export default function HangoutLayout({ children }) {
-  return <IdeasProvider>{children}</IdeasProvider>;
+  return (
+    <IdeasProvider>
+      <Progress />
+      {children}
+    </IdeasProvider>
+  );
 }

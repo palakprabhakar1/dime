@@ -216,3 +216,12 @@ button.outline:hover { background: var(--mint); }
   position: absolute; width: 1px; height: 1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
+
+/* Progress bar on the hangout screens */
+.progress { display: flex; gap: 8px; margin: 0 0 24px; padding: 0; list-style: none; }
+.progress li {
+  position: relative; flex: 1; padding-top: 8px; border-top: 6px solid var(--line);
+  color: var(--muted); font-size: 0.875rem;
+}
+.progress li.reached { border-color: var(--green); }
+.progress li[aria-current="step"] { color: var(--ink); font-weight: 700; }
