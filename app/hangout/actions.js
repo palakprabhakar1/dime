@@ -3,6 +3,7 @@
 // "use server" means this runs on the server, not in anyone's browser.
 import { pickIdeas } from "../../lib/pickIdeas";
 import { pickWinners, sampleRanking } from "../../lib/pickWinners";
+import { MAX_IDEAS, MAX_SWAPS, getMaxPicks } from "../../lib/rankingRules";
 import { sampleFriends } from "../../data/sampleFriends";
 import { sampleIdeas } from "../../data/sampleIdeas";
 
@@ -30,25 +31,41 @@ function isValid(answers) {
   );
 }
 
-export async function findIdeas(answers) {
+// "seenIds" are ideas the group has already seen, so they don't come back.
+export async function findIdeas(answers, seenIds = []) {
   if (!isValid(answers)) throw new Error("Those answers don't look right.");
-  return pickIdeas({ answers, friends: sampleFriends, ideas: sampleIdeas });
+  if (!Array.isArray(seenIds) || seenIds.length > MAX_IDEAS * MAX_SWAPS) {
+    throw new Error("Those ideas don't look right.");
+  }
+  return pickIdeas({
+    answers,
+    friends: sampleFriends,
+    ideas: sampleIdeas.filter((idea) => !seenIds.includes(idea.id)),
+  });
 }
 
-// Takes your ranking (idea ids, favorite first) and adds your friends' votes.
-export async function findWinners(ranking) {
-  const isRanking =
-    Array.isArray(ranking) && ranking.length >= 1 && ranking.length <= 3;
-  const ideas = isRanking
-    ? sampleIdeas.filter((idea) => ranking.includes(idea.id))
+// Takes your ranking (idea ids, favorite first) and every idea your group saw,
+// then adds your friends' votes.
+export async function findWinners(ranking, ideaIds) {
+  const isIdList = (list, most) =>
+    Array.isArray(list) &&
+    list.length >= 1 &&
+    list.length <= most &&
+    new Set(list).size === list.length; // No repeats.
+
+  const ideas = isIdList(ideaIds, MAX_IDEAS)
+    ? sampleIdeas.filter((idea) => ideaIds.includes(idea.id))
     : [];
-  // This also catches repeated ids and ids that don't exist.
-  if (!isRanking || ideas.length !== ranking.length) {
-    throw new Error("That ranking doesn't look right.");
-  }
+  const isValidRanking =
+    ideas.length > 0 &&
+    ideas.length === ideaIds.length && // Every id is a real idea.
+    isIdList(ranking, getMaxPicks(ideas.length)) &&
+    ranking.length === getMaxPicks(ideas.length) &&
+    ranking.every((id) => ideaIds.includes(id));
+  if (!isValidRanking) throw new Error("That ranking doesn't look right.");
 
   const friendRankings = sampleFriends.map((friend) =>
     sampleRanking(friend, ideas)
   );
-  return pickWinners([ranking, ...friendRankings]);
+  return pickWinners([ranking, ...friendRankings], ideaIds);
 }

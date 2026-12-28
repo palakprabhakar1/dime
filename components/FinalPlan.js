@@ -20,7 +20,9 @@ export default function FinalPlan({ names }) {
   }
 
   const findIdea = (id) => ideas.find((idea) => idea.id === id);
-  const winners = result.winners.map(findIdea);
+  const winners = result
+    .filter(({ place }) => place === 1)
+    .map(({ id }) => findIdea(id));
   const isTie = winners.length > 1;
   const wasRanked = ideas.length > 1;
 
@@ -51,18 +53,19 @@ export default function FinalPlan({ names }) {
 
         {wasRanked && (
           <div className="card">
-            <h2>How your group voted</h2>
-            <ol className="scores">
-              {result.scores.map(({ id, points }) => (
+            <h2>Your group&apos;s order</h2>
+            {/* Two ideas can share a number, so these aren't automatic. */}
+            <ul className="places">
+              {result.map(({ id, place }) => (
                 <li key={id}>
+                  <span className="number">{place}</span>
                   <span>{findIdea(id).name}</span>
-                  <strong>{points} points</strong>
                 </li>
               ))}
-            </ol>
+            </ul>
             <p>
-              Higher picks earn more points. If points are tied, the idea with
-              more first places wins.
+              Everyone&apos;s vote counts the same, and votes stay private. Ideas
+              nobody picked aren&apos;t listed.
             </p>
           </div>
         )}

@@ -80,13 +80,13 @@ export default function HangoutForm() {
     setIsLoading(true);
     setError("");
     try {
-      const ideas = await findIdeas({
+      const answers = {
         budget: noPreference ? null : budget,
         days,
         areas: pickedAreas,
         vibes: pickedVibes,
-      });
-      startRanking(ideas);
+      };
+      startRanking(await findIdeas(answers), answers);
       router.push("/hangout/ideas");
     } catch {
       setError("Something went wrong. Please try again.");
