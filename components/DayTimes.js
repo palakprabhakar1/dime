@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { showDate, showTime } from "../lib/format";
+import Calendar from "./Calendar";
 
 // Times are counted in hours from midnight, so 13.5 means 1:30 PM.
 // Going past 24 means after midnight: 26 is 2 AM the next morning.
@@ -11,14 +11,6 @@ const LAST_TIME = 26;
 // Every half hour from FIRST_TIME to LAST_TIME.
 const times = [];
 for (let time = FIRST_TIME; time <= LAST_TIME; time += 0.5) times.push(time);
-
-// Today's date in the same "2026-12-26" style the date picker uses.
-function getToday() {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
-}
 
 // Finds an empty hour for a new range: later in the day first, then earlier.
 function findFreeHour(ranges) {
@@ -34,26 +26,17 @@ function findFreeHour(ranges) {
 }
 
 export default function DayTimes({ days, setDays }) {
-  const [pickedDate, setPickedDate] = useState("");
-  const [message, setMessage] = useState("");
+  // Tapping a day adds it. Tapping it again takes it off, along with its times.
+  function toggleDay(date) {
+    if (days.some((day) => day.date === date)) return removeDay(date);
 
-  function addDay() {
-    if (!pickedDate) return setMessage("Pick a day first.");
-    if (pickedDate < getToday()) return setMessage("Pick today or a later day.");
-    if (days.some((day) => day.date === pickedDate)) {
-      return setMessage(`${showDate(pickedDate)} is already on your list.`);
-    }
-
-    const newDay = { date: pickedDate, ranges: [{ id: 1, start: 12, end: 17 }] };
+    const newDay = { date, ranges: [{ id: 1, start: 12, end: 17 }] };
     // Keeps the days in calendar order.
     setDays([...days, newDay].sort((a, b) => a.date.localeCompare(b.date)));
-    setMessage(`Added ${showDate(pickedDate)}.`);
-    setPickedDate("");
   }
 
   function removeDay(date) {
     setDays(days.filter((day) => day.date !== date));
-    setMessage(`Removed ${showDate(date)}.`);
   }
 
   // Swaps in a new list of ranges for one day and leaves the others alone.
@@ -85,21 +68,9 @@ export default function DayTimes({ days, setDays }) {
   return (
     <div className="card">
       <h2>When are you free?</h2>
-      <p>Add each day that works, then the times you can make it.</p>
+      <p>Tap each day that works, then pick the times you can make it.</p>
 
-      <div className="add-day">
-        <label htmlFor="day">Day</label>
-        <input
-          id="day"
-          type="date"
-          value={pickedDate}
-          onChange={(event) => setPickedDate(event.target.value)}
-        />
-        <button type="button" className="small-button" onClick={addDay}>
-          Add day
-        </button>
-      </div>
-      <p role="status">{message}</p>
+      <Calendar picked={days.map((day) => day.date)} onToggle={toggleDay} />
 
       {days.map((day) => {
         const name = showDate(day.date);

@@ -77,12 +77,6 @@ button.button { width: 100%; cursor: pointer; }
 .button:hover { background: var(--ink); border-color: var(--ink); }
 .button.outline { background: var(--card); color: var(--plum); }
 .button.outline:hover { border-color: var(--plum); background: var(--soft); }
-.small-button {
-  height: 44px; padding: 0 18px; border: 0; border-radius: 12px;
-  background: var(--plum); color: white;
-  font: 600 1rem var(--body); cursor: pointer;
-}
-.small-button:hover { background: var(--ink); }
 .text-button {
   min-width: 44px; min-height: 44px; padding: 0; border: 0;
   background: none; color: var(--plum);
@@ -207,10 +201,35 @@ form > .card:first-child { padding-top: 0; border-top: 0; }
 }
 .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--plum); }
 
+/* Calendar: one week of days to tap */
+.calendar { margin-top: 10px; }
+.week { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.week button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--plum); cursor: pointer;
+}
+.week button:hover { background: var(--note); }
+.week button:disabled { background: none; opacity: 0.3; cursor: default; }
+.week .back { transform: scaleX(-1); }
+.week svg {
+  width: 24px; height: 24px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 4px; }
+.week-days button {
+  display: grid; justify-items: center; gap: 4px; padding: 6px 0;
+  border: 0; border-radius: 12px; background: none; color: var(--muted);
+  font: 0.75rem/1.5 var(--body); cursor: pointer;
+}
+.week-days b {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  color: var(--ink); font: 800 1.125rem/1 var(--heading); transition: background 0.15s;
+}
+.week-days button:hover b { background: var(--note); }
+.week-days button[aria-pressed="true"] b { background: var(--plum); color: white; }
+
 /* Days and time ranges */
-.add-day { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.add-day label { width: 100%; font-weight: 600; }
-.add-day input, .range select {
+.range select {
   flex: 1; min-width: 0; height: 44px; padding: 0 12px;
   border: 1px solid var(--muted); border-radius: 12px;
   background: var(--card); color: var(--ink); font: 1rem var(--body);
