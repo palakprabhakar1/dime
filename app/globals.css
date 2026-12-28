@@ -339,13 +339,9 @@ button.button { width: 100%; cursor: pointer; }
 summary { font-weight: 600; cursor: pointer; }
 
 /* Everyone in the hangout */
-.people { display: flex; flex-wrap: wrap; gap: 20px; margin: 0; padding: 0; list-style: none; }
-.people li {
-  display: grid; justify-items: center; min-width: 64px;
-  color: var(--muted); font-size: 0.8125rem;
-}
-.people strong { margin-top: 6px; color: var(--ink); font-weight: 600; }
-.card .people { margin-top: 12px; }
+.people { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 14px 0 28px; padding: 0; list-style: none; }
+.people li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.people .avatar { width: 44px; height: 44px; background: var(--plum); color: white; font-size: 0.875rem; }
 .ranking h1 { font-size: 1.95rem; }
 /* Overlapping circles, with the count beside them */
 .group { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
@@ -365,22 +361,46 @@ summary { font-weight: 600; cursor: pointer; }
 }
 .avatar.done { background: var(--plum); color: white; }
 
-/* Final hangout */
+/* Final hangout: the winning plan is a ticket. The dashed line and the two
+   round notches are where the end would tear off. */
+.tickets { display: grid; gap: 16px; margin-top: 20px; }
+.ticket { --notch: 11px; display: grid; border-radius: 22px; background: var(--card); }
+.ticket-main { padding: 24px 22px 22px; }
+.ticket-main h2.place { font-size: 2.125rem; }
+.ticket-main p { margin-top: 8px; color: var(--muted); }
+.ticket dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0 0; }
+.ticket dt { color: var(--muted); font-size: 0.875rem; }
+.ticket dd { margin: 0; font-weight: 700; }
+.ticket-end {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center;
+  gap: 16px; padding: 20px 22px; border-top: 2px dashed #b9a6c1;
+}
+.ticket-end::before, .ticket-end::after {
+  content: ""; position: absolute; top: calc(-1px - var(--notch));
+  width: calc(var(--notch) * 2); height: calc(var(--notch) * 2);
+  border-radius: 50%; background: var(--pistachio);
+}
+.ticket-end::before { left: calc(var(--notch) * -1); }
+.ticket-end::after { right: calc(var(--notch) * -1); }
+.ticket .save { margin: 0; }
+
+.final-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 28px; }
+.first .rank-card { border: 2px solid var(--plum); background: var(--soft); }
+.first .rank-words .place { font-size: 1.375rem; }
+.rank-row > .rank-words:first-child { padding: 8px 8px 8px 16px; }
+.quiet { color: var(--muted); font-size: 0.9375rem; }
+
+/* Saved plans */
 .plan-details { display: grid; grid-template-columns: auto 1fr; margin: 16px 0 0; }
 .plan-details dt, .plan-details dd { padding: 10px 0; border-top: 1px solid rgb(58 22 70 / 0.14); }
 .plan-details dt { color: var(--muted); }
 .plan-details dd { margin: 0; font-weight: 600; text-align: right; }
 .card .plan-details + p { padding-top: 10px; border-top: 1px solid rgb(58 22 70 / 0.14); margin: 0; }
-.winner { border: 2px solid var(--ink); }
-.winner h2.place { font-size: 1.75rem; }
-.places { display: grid; gap: 10px; margin: 14px 0; padding: 0; list-style: none; }
-.places li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.places .number { color: var(--green); font-size: 1.375rem; }
 
 /* Saved hangouts */
 .save { margin-top: 16px; }
-.card .save p { margin-bottom: 8px; color: var(--plum); font-weight: 600; text-align: center; }
-.card .save p:empty { margin: 0; }
+.save p { margin-bottom: 8px; color: var(--plum); font-weight: 600; text-align: center; }
+.save p:empty { margin: 0; }
 .undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* The ranking screen: the list, then the buttons. */
@@ -486,7 +506,21 @@ summary { font-weight: 600; cursor: pointer; }
   .picks { position: sticky; top: 24px; padding: 28px 24px 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
   .popup { margin: auto; border-radius: 24px; }
 
-  .rank-page { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+  /* The end of the ticket moves to the right. */
+  .top > .tickets { max-width: none; }
+  .ticket { grid-template-columns: minmax(0, 1fr) 300px; }
+  .ticket-main { padding: 36px 40px; }
+  .ticket-main h2.place { font-size: 3.25rem; }
+  .ticket dl { display: flex; gap: 44px; margin-top: 32px; }
+  .ticket-end {
+    grid-template-columns: 1fr; align-content: center; gap: 20px; padding: 32px 30px;
+    border-top: 0; border-left: 2px dashed #b9a6c1;
+  }
+  .ticket-end::before, .ticket-end::after { left: calc(-1px - var(--notch)); right: auto; }
+  .ticket-end::before { top: calc(var(--notch) * -1); }
+  .ticket-end::after { top: auto; bottom: calc(var(--notch) * -1); }
+
+  .rank-page, .final-page { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
   .numbered .spot { grid-template-columns: 40px minmax(0, 1fr); }
   .space { left: 40px; }
   .rank-list .number { font-size: 2rem; }

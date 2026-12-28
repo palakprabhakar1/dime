@@ -2,9 +2,9 @@ import { showDate, showTime } from "../lib/format";
 import PriceCoin from "./PriceCoin";
 
 // One hangout plan. Anything between the tags goes at the bottom of the card.
-export default function PlanCard({ plan, className = "card boxed", children }) {
+export default function PlanCard({ plan, children }) {
   return (
-    <div className={className}>
+    <div className="card boxed">
       <div className="place-row">
         <div>
           <h2 className="place">{plan.name}</h2>
