@@ -6,6 +6,7 @@
   --coin: #ecd3ff;      /* light purple coins */
   --soft: #f6fbe6;      /* a hint of pistachio behind things */
   --note: #f9f1fe;      /* sample data notes */
+  --green: #2f5d1c;     /* ranking numbers */
   --muted: #66566d;
   --line: #ebe4ee;
   --page: #ffffff;
@@ -298,25 +299,48 @@ summary { font-weight: 600; cursor: pointer; }
 .card .save p:empty { margin: 0; }
 .undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-/* Ranked ideas: your number, the place, and its coin. Your favorite is tinted. */
-.ranked { display: grid; gap: 4px; margin: 0 -12px; padding: 0; list-style: none; }
-.ranked li { display: flex; gap: 12px; padding: 16px 12px; border-radius: 18px; }
-.ranked li.first { background: var(--soft); }
-.ranked li > div:not(.price) { flex: 1; min-width: 0; }
-.ranked .price { align-self: flex-start; }
-.ranked p { margin-top: 4px; color: var(--muted); }
-.ranked .tags { color: var(--plum); font-size: 0.9375rem; font-weight: 600; }
+/* Your ranking: drag a card by its dots. The line shows how many count. */
+.rank-list { position: relative; display: grid; gap: 8px; margin: 0 -10px; padding: 0; list-style: none; }
+.rank-list > li:not(.limit) { border-radius: 16px; }
+/* While you drag, a grey fill shows behind the cards. */
+.rank-list.dragging {
+  border-radius: 16px; background: #ebebeb; box-shadow: 0 0 0 8px #ebebeb;
+  cursor: grabbing; user-select: none; -webkit-user-select: none;
+}
+.rank-list.dragging > li:not(.slot) { transition: transform 0.16s; }
+/* The darker grey space shows where the card will land. */
+.rank-list .slot { z-index: 1; background: #c9c9c9; }
+.rank-card {
+  display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 14px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+}
+.rank-card.movable { padding-left: 0; cursor: grab; user-select: none; -webkit-user-select: none; }
+.rank-card.lifted { box-shadow: 0 10px 24px rgb(58 22 70 / 0.22); cursor: grabbing; }
+.dots {
+  display: grid; place-items: center; align-self: stretch; flex: none; width: 36px; margin: -12px 0;
+  padding: 0; border: 0; border-radius: 16px 0 0 16px; background: none; cursor: grab;
+  touch-action: none; -webkit-touch-callout: none;
+}
+.dots:focus-visible { outline-offset: -4px; }
+.dots svg { fill: #8d8d8d; }
+.lifted .dots { cursor: grabbing; }
+.rank-card .number { min-width: 24px; color: var(--green); font-size: 1.625rem; }
+.rank-words { position: relative; flex: 1; min-width: 0; }
+.rank-card h2.place { font-size: 1.1875rem; }
+.rank-card p { margin-top: 2px; color: var(--muted); font-size: 0.875rem; line-height: 1.4; text-wrap: balance; }
+.rank-card .tags { color: var(--plum); font-weight: 600; }
+.rank-card.left-out { background: #f3f3f3; }
+.rank-card.left-out h2, .rank-card.left-out p, .rank-card.left-out .number, .rank-card.left-out .price { color: #686868; }
+.rank-card.left-out .coin { filter: grayscale(1); opacity: 0.6; }
+.limit {
+  padding: 6px 10px 4px; border-top: 4px solid var(--plum);
+  color: var(--plum); font-size: 0.9375rem; font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rank-list.dragging > li:not(.slot) { transition: none; }
+}
+
 .number { min-width: 22px; color: var(--plum); font: 800 1.875rem/0.9 var(--heading); }
-.rank-arrows { display: flex; gap: 8px; margin-top: 12px; }
-.rank-arrows button {
-  width: 44px; height: 44px; border: 1px solid var(--plum); border-radius: 50%;
-  background: var(--card); color: var(--plum);
-  font: 600 1.25rem var(--body); cursor: pointer;
-}
-.rank-arrows button:hover { background: var(--coin); }
-.rank-arrows button[aria-disabled="true"] {
-  border-color: var(--line); background: none; color: #c4b6ca; cursor: default;
-}
 
 /* Hidden on screen, but still read aloud by screen readers */
 .sr-only {

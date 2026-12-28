@@ -8,7 +8,7 @@ const steps = [
     text: "Pick a date, an area, and the most you want to spend.",
   },
   {
-    title: "Get three ideas",
+    title: "Get up to eight ideas",
     text: "Dime looks for plans that fit everyone.",
   },
   {

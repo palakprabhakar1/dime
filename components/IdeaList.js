@@ -3,10 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { findWinners } from "../app/hangout/actions";
-import { showDate, showTime } from "../lib/format";
+import { getMaxPicks } from "../lib/rankingRules";
 import GroupStatus from "./GroupStatus";
 import { useIdeas } from "./IdeasContext";
-import PriceCoin from "./PriceCoin";
+import RankList from "./RankList";
+import { moveItem } from "./useDragOrder";
 
 // Shows the ideas the server picked. It never receives anyone's budget.
 export default function IdeaList({ friends }) {
@@ -19,25 +20,22 @@ export default function IdeaList({ friends }) {
   // Read aloud by screen readers after each move.
   const [message, setMessage] = useState("");
 
-  // Swaps an idea with its neighbor. A step of -1 is up and 1 is down.
-  function move(index, step) {
-    const target = index + step;
-    // The first idea can't go up, and the last can't go down.
-    if (target < 0 || target >= ideas.length) return;
-
-    const next = [...ideas];
-    [next[index], next[target]] = [next[target], next[index]];
-    setIdeas(next);
-    setMessage(`${ideas[index].name} is now number ${target + 1}.`);
+  // Moves an idea from one spot in your ranking to another.
+  function move(from, to) {
+    setIdeas(moveItem(ideas, from, to));
+    setMessage(`${ideas[from].name} is now number ${to + 1}.`);
   }
 
   // Adds up everyone's votes, then opens the final page.
   async function showFinal() {
     if (isLoading) return;
+    const ideaIds = ideas.map((idea) => idea.id);
+    // Only the ideas above the line count as your vote.
+    const ranking = ideaIds.slice(0, getMaxPicks(ideas.length));
     setIsLoading(true);
     setError("");
     try {
-      setResult(await findWinners(ideas.map((idea) => idea.id)));
+      setResult(await findWinners(ranking, ideaIds));
       router.push("/hangout/final");
     } catch {
       setError("Something went wrong. Please try again.");
@@ -75,12 +73,13 @@ export default function IdeaList({ friends }) {
     return (
       <div className="top end">
         <h1>No match yet</h1>
-        <p className="lead">Try another area, another day, or a longer time.</p>
+        <p className="lead">Try another area, vibe, or day, or a longer time.</p>
       </div>
     );
   }
 
   const canRank = ideas.length > 1;
+  const maxPicks = getMaxPicks(ideas.length);
 
   return (
     <>
@@ -99,8 +98,8 @@ export default function IdeaList({ friends }) {
         />
         {canRank && !isDone && (
           <p className="lead">
-            Use the arrows to move ideas. Dime&apos;s order is just a starting
-            point.
+            Drag the dots to put your favorites on top.
+            {maxPicks < ideas.length && ` Only your top ${maxPicks} count.`}
           </p>
         )}
       </div>
@@ -110,53 +109,17 @@ export default function IdeaList({ friends }) {
           {message}
         </p>
 
-        <ol className="ranked">
-          {ideas.map((idea, index) => (
-            <li
-              key={idea.id}
-              className={canRank && index === 0 ? "first" : undefined}
-            >
-              {canRank && <span className="number">{index + 1}</span>}
-              <div>
-                <h2 className="place">{idea.name}</h2>
-                <p className="tags">
-                  {idea.vibe} in {idea.area}
-                </p>
-                <p>{idea.about}</p>
-                <p>
-                  Everyone&apos;s free {showDate(idea.date)},{" "}
-                  {showTime(idea.start)} to {showTime(idea.end)}
-                </p>
-                {canRank && !isDone && (
-                  <div className="rank-arrows">
-                    <button
-                      type="button"
-                      aria-label={`Move ${idea.name} up`}
-                      aria-disabled={index === 0}
-                      onClick={() => move(index, -1)}
-                    >
-                      ↑
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={`Move ${idea.name} down`}
-                      aria-disabled={index === ideas.length - 1}
-                      onClick={() => move(index, 1)}
-                    >
-                      ↓
-                    </button>
-                  </div>
-                )}
-              </div>
-              <PriceCoin price={idea.price} each />
-            </li>
-          ))}
-        </ol>
+        <RankList
+          ideas={ideas}
+          maxPicks={maxPicks}
+          isLocked={isDone}
+          onMove={move}
+        />
 
         {/* Never suggest a bigger budget here: it would hint at someone's limit. */}
         {ideas.length < 3 && (
           <p className="lead">
-            Want more ideas? Try another area, another day, or a longer time.
+            Want more ideas? Try another area, vibe, or day, or a longer time.
           </p>
         )}
 
@@ -188,7 +151,7 @@ export default function IdeaList({ friends }) {
           <p>
             Each idea works for everyone&apos;s budget, is in an area you
             picked, and is open when you&apos;re all free. Vibes your group
-            likes come first. Prices are per person.
+            likes come first, and you&apos;ll see eight ideas at most. Prices are per person.
           </p>
         </details>
 

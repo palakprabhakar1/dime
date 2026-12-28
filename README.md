@@ -11,8 +11,8 @@ Students get invited to plans they can't comfortably afford, and saying so in fr
 ## What you can do
 
 - **Set your preferences:** your max budget, the days and times you're free, areas, and vibes
-- **Get up to three ideas** that fit everyone's budget and schedule
-- **Rank them** and see who in the group is done
+- **Get up to eight ideas** that fit everyone's budget and schedule
+- **Rank your favorites** and see who in the group is done
 - **See the final hangout** and how many points each idea got
 - **Save it to your profile**, which is kept in your browser only
 - **Browse sample student deals** by category
@@ -23,7 +23,7 @@ Dime uses the lowest budget in the group to choose ideas, but never shows that n
 
 ## How the group picks
 
-Everyone ranks the ideas. With three ideas, first place earns 3 points, second earns 2, and third earns 1. The most points wins, and ties go to the idea with more first places. If it's still tied, the group sees all the winners.
+With six to eight ideas, everyone's top five count, worth 5, 4, 3, 2, and 1 points. With three to five ideas, the top three count, worth 3, 2, and 1. The rest get nothing. The most points wins, and ties go to the idea with more first places. If it's still tied, the group sees all the winners.
 
 ## What's next
 

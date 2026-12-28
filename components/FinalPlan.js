@@ -61,7 +61,7 @@ export default function FinalPlan({ names }) {
               ))}
             </ol>
             <p>
-              Higher picks earn more points. If points are tied, the idea with
+              Higher picks earn more points, and ideas nobody picked get none. If points are tied, the idea with
               more first places wins.
             </p>
           </div>
