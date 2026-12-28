@@ -1,9 +1,10 @@
 "use client";
 
 import { useIdeas } from "./IdeasContext";
+import GroupRanking from "./GroupRanking";
 import People from "./People";
-import PlanCard from "./PlanCard";
 import SaveButton from "./SaveButton";
+import Ticket from "./Ticket";
 
 // The group's winning plan, once everyone is done ranking.
 export default function FinalPlan({ names }) {
@@ -37,43 +38,26 @@ export default function FinalPlan({ names }) {
               ? "This is your group's favorite."
               : "This is the one idea that fits everyone."}
         </p>
+        <div className="tickets">
+          {winners.map((idea) => (
+            <Ticket plan={idea} key={idea.id}>
+              <SaveButton plan={{ ...idea, people: names }} />
+            </Ticket>
+          ))}
+        </div>
       </div>
 
-      <div className="stack content">
-        {winners.map((idea) => (
-          <PlanCard plan={idea} className="card boxed winner" key={idea.id}>
-            <SaveButton plan={{ ...idea, people: names }} />
-          </PlanCard>
-        ))}
+      <div className="content final-page">
+        {wasRanked && <GroupRanking result={result} findIdea={findIdea} />}
 
-        <div className="card">
-          <h2>Who&apos;s going</h2>
-          <People people={names.map((name) => ({ name }))} />
+        <div>
+          <h2 className="place">Who&apos;s going</h2>
+          <People names={names} />
+          <p className="note">
+            Sample data: your friends, their votes, these places, and the prices
+            are made up. Nothing has been booked.
+          </p>
         </div>
-
-        {wasRanked && (
-          <div className="card">
-            <h2>Your group&apos;s order</h2>
-            {/* Two ideas can share a number, so these aren't automatic. */}
-            <ul className="places">
-              {result.map(({ id, place }) => (
-                <li key={id}>
-                  <span className="number">{place}</span>
-                  <span>{findIdea(id).name}</span>
-                </li>
-              ))}
-            </ul>
-            <p>
-              Everyone&apos;s vote counts the same, and votes stay private. Ideas
-              nobody picked aren&apos;t listed.
-            </p>
-          </div>
-        )}
-
-        <p className="note">
-          Sample data: your friends, their votes, these places, and the prices
-          are made up. Nothing has been booked.
-        </p>
       </div>
     </>
   );

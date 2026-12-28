@@ -2,14 +2,18 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import PlanCard from "./PlanCard";
+import OpenButton from "./OpenButton";
+import PriceCoin from "./PriceCoin";
+import { VibeIcon } from "./VibeList";
 import { getKey, useSavedPlans } from "./useSavedPlans";
 
-// The list of hangouts you saved, soonest first.
+// The hangouts you saved, soonest first. Tap one for its details.
 export default function SavedPlans() {
   const { plans, savePlan, removePlan } = useSavedPlans();
   // The last plan you removed, so you can undo a mistake.
   const [removed, setRemoved] = useState(null);
+  // The plan whose details are showing.
+  const [openKey, setOpenKey] = useState(null);
 
   function remove(plan) {
     if (removePlan(plan)) setRemoved(plan);
@@ -45,19 +49,46 @@ export default function SavedPlans() {
         </div>
       )}
 
-      {plans.map((plan) => (
-        <PlanCard plan={plan} key={getKey(plan)}>
-          <p>Going: {plan.people.join(", ")}</p>
-          <button
-            type="button"
-            className="text-button"
-            aria-label={`Remove ${plan.name}`}
-            onClick={() => remove(plan)}
-          >
-            Remove
-          </button>
-        </PlanCard>
-      ))}
+      {plans.length > 0 && (
+        <ul className="saved-list">
+          {plans.map((plan) => {
+            const key = getKey(plan);
+            const isOpen = key === openKey;
+            return (
+              <li key={key} className="saved-ticket">
+                <div>
+                  <OpenButton
+                    plan={plan}
+                    isOpen={isOpen}
+                    controls={`saved-${key}`}
+                    onClick={() => setOpenKey(isOpen ? null : key)}
+                  />
+                  <div className="rank-details" id={`saved-${key}`} hidden={!isOpen}>
+                    <p>{plan.about}</p>
+                    <p className="tags">
+                      <VibeIcon name={plan.vibe} />
+                      {plan.vibe}
+                    </p>
+                    <p className="going">Going: {plan.people.join(", ")}</p>
+                    <button
+                      type="button"
+                      className="text-button"
+                      aria-label={`Remove ${plan.name}`}
+                      onClick={() => remove(plan)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+                {/* The tear-off end, like the ticket on the final page. */}
+                <div className="saved-end">
+                  <PriceCoin price={plan.price} size={52} each />
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </>
   );
 }

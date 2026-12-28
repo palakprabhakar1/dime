@@ -2,7 +2,7 @@
 
 import { Fragment, useState } from "react";
 import { flushSync } from "react-dom";
-import { showDate, showRange } from "../lib/format";
+import OpenButton from "./OpenButton";
 import PriceCoin from "./PriceCoin";
 import { VibeIcon } from "./VibeList";
 import { useDragOrder } from "./useDragOrder";
@@ -56,7 +56,6 @@ export default function RankList({ ideas, maxPicks, isLocked, onMove }) {
         const isOpen = idea.id === openId;
         const isLeftOut = index >= maxPicks;
         const shift = getShift(index);
-        const time = `${showDate(idea.date)}, ${showRange(idea.start, idea.end)}`;
         return (
           <Fragment key={idea.id}>
             {/* Only you see what's below the line, never your friends. */}
@@ -96,24 +95,12 @@ export default function RankList({ ideas, maxPicks, isLocked, onMove }) {
                       </svg>
                     </button>
                   )}
-                  <button
-                    type="button"
-                    className="rank-open"
-                    aria-expanded={isOpen}
-                    aria-controls={`details-${idea.id}`}
+                  <OpenButton
+                    plan={idea}
+                    isOpen={isOpen}
+                    controls={`details-${idea.id}`}
                     onClick={() => setOpenId(isOpen ? null : idea.id)}
-                  >
-                    <span className="rank-words">
-                      <span className="place">{idea.name}</span>
-                      <span className="when">
-                        {idea.area}<span className="comma">, </span>
-                        <span className="time">{time}</span>
-                      </span>
-                    </span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </button>
+                  />
                   <PriceCoin price={idea.price} size={46} />
                 </div>
 

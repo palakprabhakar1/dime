@@ -1,0 +1,34 @@
+import { showDate, showRange } from "../lib/format";
+import PriceCoin from "./PriceCoin";
+
+// The winning plan, drawn as a ticket. Anything between the tags goes on the
+// tear-off end, next to the price.
+export default function Ticket({ plan, children }) {
+  const facts = [
+    ["Day", showDate(plan.date)],
+    ["Time", showRange(plan.start, plan.end)],
+    ["Area", plan.area],
+    ["Vibe", plan.vibe],
+  ];
+
+  return (
+    <div className="ticket">
+      <div className="ticket-main">
+        <h2 className="place">{plan.name}</h2>
+        <p>{plan.about}</p>
+        <dl>
+          {facts.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="ticket-end">
+        <PriceCoin price={plan.price} size={88} each />
+        {children}
+      </div>
+    </div>
+  );
+}
