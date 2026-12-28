@@ -3,7 +3,7 @@
 // "use server" means this runs on the server, not in anyone's browser.
 import { pickIdeas } from "../../lib/pickIdeas";
 import { pickWinners, sampleRanking } from "../../lib/pickWinners";
-import { MAX_IDEAS, getMaxPicks } from "../../lib/rankingRules";
+import { MAX_IDEAS, MAX_SWAPS, getMaxPicks } from "../../lib/rankingRules";
 import { sampleFriends } from "../../data/sampleFriends";
 import { sampleIdeas } from "../../data/sampleIdeas";
 
@@ -31,9 +31,17 @@ function isValid(answers) {
   );
 }
 
-export async function findIdeas(answers) {
+// "seenIds" are ideas the group has already seen, so they don't come back.
+export async function findIdeas(answers, seenIds = []) {
   if (!isValid(answers)) throw new Error("Those answers don't look right.");
-  return pickIdeas({ answers, friends: sampleFriends, ideas: sampleIdeas });
+  if (!Array.isArray(seenIds) || seenIds.length > MAX_IDEAS * MAX_SWAPS) {
+    throw new Error("Those ideas don't look right.");
+  }
+  return pickIdeas({
+    answers,
+    friends: sampleFriends,
+    ideas: sampleIdeas.filter((idea) => !seenIds.includes(idea.id)),
+  });
 }
 
 // Takes your ranking (idea ids, favorite first) and every idea your group saw,

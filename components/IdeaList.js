@@ -3,16 +3,17 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { findWinners } from "../app/hangout/actions";
-import { getMaxPicks } from "../lib/rankingRules";
+import { MAX_SWAPS, getMaxPicks } from "../lib/rankingRules";
 import GroupStatus from "./GroupStatus";
 import { useIdeas } from "./IdeasContext";
+import NewIdeas from "./NewIdeas";
 import RankList from "./RankList";
 import { moveItem } from "./useDragOrder";
 
 // Shows the ideas the server picked. It never receives anyone's budget.
 export default function IdeaList({ friends }) {
   // The order of this list is your ranking: the first idea is your favorite.
-  const { ideas, setIdeas, isDone, setIsDone, friendsDone, setResult } =
+  const { ideas, setIdeas, seenIds, swapsLeft, setIsAsking, isDone, setIsDone, friendsDone, setResult } =
     useIdeas();
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
@@ -49,6 +50,7 @@ export default function IdeaList({ friends }) {
     if (isDone)
       setResult(null); // The old result no longer counts.
     else if (friendsDone) showFinal(); // You were the last one left.
+    setIsAsking(false); // Locking in means you want to keep this list.
     setIsDone(!isDone);
     setMessage(
       isDone
@@ -98,6 +100,7 @@ export default function IdeaList({ friends }) {
         />
         {canRank && !isDone && (
           <p className="lead">
+            {swapsLeft < MAX_SWAPS && "Here's your new list. "}
             Drag the dots to put your favorites on top.
             {maxPicks < ideas.length && ` Only your top ${maxPicks} count.`}
           </p>
@@ -146,6 +149,17 @@ export default function IdeaList({ friends }) {
           </div>
         )}
 
+        {!isDone && (
+          <NewIdeas
+            key={seenIds.join("-")}
+            groupSize={friends.length + 1}
+            onNewIdeas={() => {
+              setMessage("Your group agreed. Here are your new ideas.");
+              scrollTo(0, 0);
+            }}
+          />
+        )}
+
         <details className="card">
           <summary>How did Dime pick these?</summary>
           <p>
@@ -158,6 +172,7 @@ export default function IdeaList({ friends }) {
         <p className="note">
           Sample data: your friends User 1 and User 2, these places, and the
           prices are made up.
+          {!isDone && " If you ask for new ideas, User 1 always agrees."}
           {canRank && " User 2 finishes ranking a few seconds after you."}
         </p>
       </div>

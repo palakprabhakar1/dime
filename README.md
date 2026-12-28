@@ -12,6 +12,7 @@ Students get invited to plans they can't comfortably afford, and saying so in fr
 
 - **Set your preferences:** your max budget, the days and times you're free, areas, and vibes
 - **Get up to eight ideas** that fit everyone's budget and schedule
+- **Swap the list for new ideas**, up to twice, if more than half the group agrees
 - **Rank your favorites** and see who in the group is done
 - **See the final hangout** and the order your group ranked the ideas
 - **Save it to your profile**, which is kept in your browser only
