@@ -25,8 +25,8 @@ body {
   line-height: 1.5;
 }
 
-/* The title font is for page titles, place names and the logo. */
-h1, .place { font-family: var(--heading); font-weight: 800; letter-spacing: -0.03em; }
+/* The title font is for page titles, place names, form sections and the logo. */
+h1, .place, .hangout-form h2 { font-family: var(--heading); font-weight: 800; letter-spacing: -0.03em; }
 h1, h2 { line-height: 1.05; margin: 0; text-wrap: balance; }
 h1 { font-size: 2.375rem; letter-spacing: -0.04em; }
 h2 { font-size: 1.125rem; font-weight: 700; }
@@ -77,12 +77,6 @@ button.button { width: 100%; cursor: pointer; }
 .button:hover { background: var(--ink); border-color: var(--ink); }
 .button.outline { background: var(--card); color: var(--plum); }
 .button.outline:hover { border-color: var(--plum); background: var(--soft); }
-.small-button {
-  height: 44px; padding: 0 18px; border: 0; border-radius: 12px;
-  background: var(--plum); color: white;
-  font: 600 1rem var(--body); cursor: pointer;
-}
-.small-button:hover { background: var(--ink); }
 .text-button {
   min-width: 44px; min-height: 44px; padding: 0; border: 0;
   background: none; color: var(--plum);
@@ -157,8 +151,24 @@ button.button { width: 100%; cursor: pointer; }
 .steps li::marker { color: var(--plum); font: 800 1.25rem var(--heading); }
 .steps p { margin-top: 4px; color: var(--muted); }
 
-/* The first section sits right under the colored top, so it needs no line. */
-form > .card:first-child { padding-top: 0; border-top: 0; }
+/* The hangout form: each section is a plain white card on a pale page. Only
+   "Your picks" has color, so it stands out as the place to finish. */
+.content:has(> .hangout-form) {
+  /* Reaches the bottom of the page, behind the menu. */
+  min-height: 100vh; margin-bottom: -104px; padding: 12px 12px 116px;
+  background: var(--soft);
+}
+.hangout-form, .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.hangout-form h2 { font-size: 1.375rem; letter-spacing: -0.025em; }
+.hangout-form .card { padding: 22px 18px; border: 0; border-radius: 20px; background: var(--card); }
+.picks { padding: 22px 18px 20px; border-radius: 20px; background: var(--pistachio); }
+.picks dl { margin: 14px 0 20px; }
+.picks dl div { padding: 10px 0; border-top: 1px solid #c5de8b; }
+.picks dt, .picks p, .picks .none { color: #46502f; }
+.picks dt, .picks > p { font-size: 0.875rem; }
+.picks dd { margin: 0; font-weight: 600; }
+.picks .none { font-weight: 400; }
+.picks > p { margin-top: 12px; }
 
 /* Filter buttons */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -176,27 +186,55 @@ form > .card:first-child { padding-top: 0; border-top: 0; }
 /* Budget slider */
 .budget-top {
   display: flex; flex-wrap: wrap; align-items: center;
-  justify-content: space-between; gap: 8px;
+  justify-content: space-between; gap: 8px 6px;
 }
 .badge {
-  padding: 4px 10px; border-radius: 999px;
-  background: var(--soft); color: var(--plum);
-  font-size: 0.8125rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 3px; padding: 5px 7px 5px 5px;
+  border-radius: 10px; background: var(--coin); color: var(--ink);
+  font-size: 0.75rem; font-weight: 700; line-height: 1.25; white-space: nowrap;
+}
+.badge svg {
+  width: 15px; height: 15px; fill: none; stroke: currentColor;
+  stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
 }
 .budget-amount {
-  display: flex; align-items: center; gap: 6px; margin-top: 12px;
-  font: 800 3rem/1.2 var(--heading);
+  display: inline-flex; align-items: center; margin-top: 14px; padding: 0 14px;
+  border: 1.5px solid var(--muted); border-radius: 14px;
+  font: 800 2.5rem/1 var(--heading); letter-spacing: -0.03em; cursor: text;
 }
+.budget-amount:focus-within { outline: 3px solid var(--plum); outline-offset: 1px; }
 .budget-amount input {
-  width: 128px; padding: 0 4px; border: 0; border-bottom: 2px solid var(--muted);
-  border-radius: 0; background: none; color: inherit; font: inherit;
+  width: 2.1em; height: 64px; padding: 0 0 0 2px; border: 0; outline: 0;
+  background: none; color: inherit; font: inherit; letter-spacing: inherit;
 }
-.budget-amount input:focus-visible { border-color: var(--plum); border-radius: 4px; }
+
+/* The slider's handle is a coin. Safari and Chrome use the "webkit" names,
+   and Firefox uses the "moz" ones. They can't share one rule. */
 .slider {
-  display: block; width: 100%; height: 44px; margin: 4px 0;
-  accent-color: var(--plum); cursor: pointer;
+  /* The line is colored up to the middle of the coin, which is 38px wide. */
+  --line-fill: linear-gradient(
+    90deg,
+    var(--plum) calc(19px + (100% - 38px) * var(--filled)),
+    #e2d8e6 0
+  );
+  display: block; width: 100%; height: 52px; margin: 8px 0 0;
+  border-radius: 12px; background: none; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
 }
-.slider:focus-visible { outline-offset: 0; border-radius: 12px; }
+.slider::-webkit-slider-runnable-track { height: 10px; border-radius: 5px; background: var(--line-fill); }
+.slider::-moz-range-track { height: 10px; border-radius: 5px; background: var(--line-fill); }
+.slider::-webkit-slider-thumb {
+  width: 38px; height: 38px; margin-top: -14px; border: 2px solid var(--plum);
+  border-radius: 50%; background: var(--coin);
+  box-shadow: inset 0 0 0 4px var(--coin), inset 0 0 0 5.5px var(--plum);
+  -webkit-appearance: none;
+}
+.slider::-moz-range-thumb {
+  box-sizing: border-box; width: 38px; height: 38px; border: 2px solid var(--plum);
+  border-radius: 50%; background: var(--coin);
+  box-shadow: inset 0 0 0 4px var(--coin), inset 0 0 0 5.5px var(--plum);
+}
+.slider:focus-visible { outline-offset: 0; }
 .slider-ends {
   display: flex; justify-content: space-between;
   color: var(--muted); font-size: 0.875rem;
@@ -207,10 +245,35 @@ form > .card:first-child { padding-top: 0; border-top: 0; }
 }
 .check input { width: 22px; height: 22px; margin: 0; accent-color: var(--plum); }
 
+/* Calendar: one week of days to tap */
+.calendar { margin-top: 10px; }
+.week { display: flex; align-items: center; justify-content: space-between; font-weight: 600; }
+.week button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 12px; background: none; color: var(--plum); cursor: pointer;
+}
+.week button:hover { background: var(--note); }
+.week button:disabled { background: none; opacity: 0.3; cursor: default; }
+.week .back { transform: scaleX(-1); }
+.week svg {
+  width: 24px; height: 24px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 4px; }
+.week-days button {
+  display: grid; justify-items: center; gap: 4px; padding: 6px 0;
+  border: 0; border-radius: 12px; background: none; color: var(--muted);
+  font: 0.75rem/1.5 var(--body); cursor: pointer;
+}
+.week-days b {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  color: var(--ink); font: 800 1.125rem/1 var(--heading); transition: background 0.15s;
+}
+.week-days button:hover b { background: var(--note); }
+.week-days button[aria-pressed="true"] b { background: var(--plum); color: white; }
+
 /* Days and time ranges */
-.add-day { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
-.add-day label { width: 100%; font-weight: 600; }
-.add-day input, .range select {
+.range select {
   flex: 1; min-width: 0; height: 44px; padding: 0 12px;
   border: 1px solid var(--muted); border-radius: 12px;
   background: var(--card); color: var(--ink); font: 1rem var(--body);
@@ -220,6 +283,26 @@ form > .card:first-child { padding-top: 0; border-top: 0; }
 .day h3 { margin: 0; font-size: 1rem; font-weight: 700; }
 .range { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
 .range select { padding: 0 2px; font-size: 0.9375rem; }
+
+/* Vibes: a list to check, with a drawing for each */
+.vibes { margin: 8px 0 -10px; }
+.vibes label {
+  display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 0;
+  cursor: pointer;
+}
+.vibes label + label { border-top: 1px solid var(--line); }
+.vibes label:hover strong { color: var(--plum); }
+.vibes svg {
+  flex: none; width: 28px; height: 28px; fill: none; stroke: var(--plum);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.vibes label:has(:checked) svg { fill: var(--coin); }
+.vibes strong, .vibes small { display: block; }
+.vibes strong { font-weight: 600; }
+.vibes small { color: var(--muted); font-size: 0.875rem; }
+.vibes input {
+  flex: none; width: 24px; height: 24px; margin: 0 2px 0 auto; accent-color: var(--plum);
+}
 
 /* "Almost there" pop-up: slides up from the bottom, like a sheet of paper */
 .popup {
@@ -290,8 +373,6 @@ summary { font-weight: 600; cursor: pointer; }
 .card .plan-details + p { padding-top: 10px; border-top: 1px solid rgb(58 22 70 / 0.14); margin: 0; }
 .winner { border: 2px solid var(--ink); }
 .winner h2.place { font-size: 1.75rem; }
-.new-ideas p { margin-top: 8px; color: var(--muted); font-size: 0.9375rem; text-align: center; }
-.new-ideas p:empty { margin: 0; }
 .places { display: grid; gap: 10px; margin: 14px 0; padding: 0; list-style: none; }
 .places li { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .places .number { color: var(--green); font-size: 1.375rem; }
@@ -302,48 +383,118 @@ summary { font-weight: 600; cursor: pointer; }
 .card .save p:empty { margin: 0; }
 .undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
-/* Your ranking: drag a card by its dots. The line shows how many count. */
-.rank-list { position: relative; display: grid; gap: 8px; margin: 0 -10px; padding: 0; list-style: none; }
-.rank-list > li:not(.limit) { border-radius: 16px; }
-/* While you drag, a grey fill shows behind the cards. */
-.rank-list.dragging {
-  border-radius: 16px; background: #ebebeb; box-shadow: 0 0 0 8px #ebebeb;
-  cursor: grabbing; user-select: none; -webkit-user-select: none;
-}
-.rank-list.dragging > li:not(.slot) { transition: transform 0.16s; }
-/* The darker grey space shows where the card will land. */
-.rank-list .slot { z-index: 1; background: #c9c9c9; }
-.rank-card {
-  display: flex; align-items: center; gap: 8px; padding: 12px 12px 12px 14px;
-  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
-}
-.rank-card.movable { padding-left: 0; cursor: grab; user-select: none; -webkit-user-select: none; }
-.rank-card.lifted { box-shadow: 0 10px 24px rgb(58 22 70 / 0.22); cursor: grabbing; }
+/* The ranking screen: the list, then the buttons. */
+.rank-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.rank-page .stack { gap: 12px; }
+.panel { display: grid; gap: 12px; padding: 20px; border-radius: 20px; background: var(--soft); }
+.panel p { color: #545d3f; font-size: 0.9375rem; }
+.panel p:empty { position: absolute; } /* takes up no space */
+.panel .note { color: var(--ink); }
+
+/* Your ranking: drag a card by its dots, or tap it for details. The numbers
+   and the purple line stay still, and the cards slide past them. */
+.rank-list { position: relative; display: grid; gap: 6px; margin: 14px 0; padding: 0; list-style: none; border-radius: 14px; }
+.numbered .spot { display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center; }
+.rank-list .number { color: var(--green); font-size: 1.75rem; }
+.rank-card { position: relative; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.movable .rank-card { cursor: grab; user-select: none; -webkit-user-select: none; }
+.rank-row { display: flex; align-items: center; min-height: 80px; padding-right: 10px; }
 .dots {
-  display: grid; place-items: center; align-self: stretch; flex: none; width: 36px; margin: -12px 0;
-  padding: 0; border: 0; border-radius: 16px 0 0 16px; background: none; cursor: grab;
+  display: grid; place-items: center; align-self: stretch; flex: none; width: 36px;
+  padding: 0; border: 0; border-radius: 14px 0 0 14px; background: none; cursor: inherit;
   touch-action: none; -webkit-touch-callout: none;
 }
-.dots:focus-visible { outline-offset: -4px; }
 .dots svg { fill: #8d8d8d; }
-.lifted .dots { cursor: grabbing; }
-.rank-card .number { min-width: 24px; color: var(--green); font-size: 1.625rem; }
-.rank-words { position: relative; flex: 1; min-width: 0; }
-.rank-card h2.place { font-size: 1.1875rem; }
-.rank-card p { margin-top: 2px; color: var(--muted); font-size: 0.875rem; line-height: 1.4; text-wrap: balance; }
-.rank-card .tags { color: var(--plum); font-weight: 600; }
-.rank-card.left-out { background: #f3f3f3; }
-.rank-card.left-out h2, .rank-card.left-out p, .rank-card.left-out .number, .rank-card.left-out .price { color: #686868; }
-.rank-card.left-out .coin { filter: grayscale(1); opacity: 0.6; }
-.limit {
-  padding: 6px 10px 4px; border-top: 4px solid var(--plum);
-  color: var(--plum); font-size: 0.9375rem; font-weight: 700;
+.dots:hover svg { fill: #5f5f5f; }
+.rank-open {
+  display: flex; align-items: center; align-self: stretch; flex: 1; gap: 4px; min-width: 0;
+  padding: 6px 6px 6px 14px; border: 0; border-radius: 10px; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
 }
+.movable .rank-open { padding-left: 0; }
+.dots:focus-visible, .rank-open:focus-visible { outline-offset: -3px; }
+.rank-open svg {
+  flex: none; width: 20px; height: 20px; fill: none; stroke: var(--muted); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round; transition: transform 0.2s;
+}
+.rank-open[aria-expanded="true"] svg { transform: rotate(180deg); }
+.rank-words { flex: 1; min-width: 0; }
+.rank-words .place { display: block; font-size: 1.0625rem; line-height: 1.2; letter-spacing: -0.02em; }
+.when { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8125rem; line-height: 1.4; }
+/* Phones put the time on its own line. Computers have room for one line. */
+.when .time { display: block; }
+.when .comma { display: none; }
+.rank-details { padding: 0 14px 16px; color: var(--muted); font-size: 0.9375rem; }
+.movable .rank-details { padding-left: 36px; }
+.rank-details .tags { display: flex; align-items: center; gap: 8px; margin-top: 6px; color: var(--plum); font-weight: 600; }
+.rank-details svg {
+  width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* While you drag, a grey fill shows behind the cards. The darker space is
+   where the card will land. */
+.rank-list.dragging { background: #e9e9e9; box-shadow: 0 0 0 8px #e9e9e9; }
+.dragging .rank-card { transition: transform 0.18s; }
+.dragging .rank-card.lifted {
+  z-index: 1; border-color: transparent; box-shadow: 0 10px 24px rgb(58 22 70 / 0.24);
+  cursor: grabbing; transition: none;
+}
+.space { position: absolute; left: 30px; right: 0; border-radius: 14px; background: #c9c9c9; }
+
+.limit { display: flex; align-items: center; gap: 10px; margin: 4px 0; color: var(--plum); font-size: 0.9375rem; font-weight: 700; }
+.limit::before, .limit::after { content: ""; width: 20px; height: 4px; border-radius: 2px; background: var(--plum); }
+.limit::after { flex: 1; }
+
+/* Not in your top picks, once you're done ranking */
+.left-out .rank-card { background: #f1f1f1; border-color: #e4e4e4; }
+.left-out .place, .left-out .when, .left-out .rank-details, .left-out .tags { color: #5e5e5e; }
+.left-out .coin { filter: grayscale(1); opacity: 0.65; }
+
 @media (prefers-reduced-motion: reduce) {
-  .rank-list.dragging > li:not(.slot) { transition: none; }
+  .dragging .rank-card, .rank-open svg { transition: none; }
 }
 
 .number { min-width: 22px; color: var(--plum); font: 800 1.875rem/0.9 var(--heading); }
+
+/* Computers: the color runs edge to edge, the menu moves to the top, and the
+   form sits beside "Your picks". Everything lines up in a 1000px wide area. */
+@media (min-width: 900px) {
+  .app { --side: max(20px, calc((100% - 1000px) / 2)); max-width: none; padding-bottom: 48px; }
+  .logo, .top, .progress, .content { padding-left: var(--side); padding-right: var(--side); }
+  .content { padding-top: 24px; padding-bottom: 24px; }
+  .content:has(> .hangout-form) { margin-bottom: -48px; padding: 24px var(--side) 72px; }
+  .top > *, .content > :not(form) { max-width: 640px; }
+  .progress li { max-width: 170px; }
+  .home .button { max-width: 320px; }
+
+  .nav {
+    position: absolute; top: 4px; bottom: auto; left: auto;
+    right: max(20px, calc((100% - 1000px) / 2)); padding: 0; border: 0; background: none;
+  }
+  .nav ul { padding: 0; }
+  .nav li { flex: none; width: 72px; }
+  .nav a, .nav a:hover { color: var(--ink); }
+  .nav a[aria-current="page"] { color: var(--plum); }
+  .nav a[aria-current="page"] svg { fill: white; }
+
+  .hangout-form { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  .cards { gap: 16px; }
+  .hangout-form .card { padding: 28px; }
+  .range { max-width: 420px; }
+  /* Stays in view while you fill in the form. */
+  .picks { position: sticky; top: 24px; padding: 28px 24px 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+  .popup { margin: auto; border-radius: 24px; }
+
+  .rank-page { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
+  .numbered .spot { grid-template-columns: 40px minmax(0, 1fr); }
+  .space { left: 40px; }
+  .rank-list .number { font-size: 2rem; }
+  .rank-row { min-height: 68px; }
+  .rank-words .place { font-size: 1.1875rem; }
+  .when { font-size: 0.875rem; }
+  .when .time, .when .comma { display: inline; }
+}
 
 /* Hidden on screen, but still read aloud by screen readers */
 .sr-only {

@@ -6,13 +6,14 @@ import { findIdeas } from "../app/hangout/actions";
 import DayTimes from "./DayTimes";
 import { useIdeas } from "./IdeasContext";
 import PickMany from "./PickMany";
+import VibeList, { vibeNames } from "./VibeList";
+import YourPicks from "./YourPicks";
 
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
 
-// To add an area or a vibe, add it to its list.
+// To add an area, add it to this list. Vibes are in VibeList.js.
 const areas = ["Northside", "Southside", "Downtown", "Elmwood"];
-const vibes = ["Quick eats", "Outdoors", "Entertainment", "Dine out", "Activities"];
 
 export default function HangoutForm() {
   // The real budget: always a whole number from 0 to MAX_BUDGET.
@@ -95,90 +96,95 @@ export default function HangoutForm() {
   }
 
   return (
-    <form className="stack" onSubmit={(event) => event.preventDefault()}>
-      <div className="card">
-        <div className="budget-top">
-          <h2>
-            {noPreference ? (
-              "Your max budget"
-            ) : (
-              <label htmlFor="budget">Your max budget</label>
-            )}
-          </h2>
-          <span className="badge">Only you see this</span>
+    <form className="hangout-form" onSubmit={(event) => event.preventDefault()}>
+      <div className="cards">
+        <div className="card">
+          <div className="budget-top">
+            <h2>Your max budget</h2>
+            <span className="badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+                <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+              </svg>
+              Only you see this
+            </span>
+          </div>
+          <p id="budget-hint">
+            Everything you&apos;d pay there, with tax and tip. Getting there
+            isn&apos;t included.
+          </p>
+
+          {/* The dollar amount is hidden when there is no preference. */}
+          {!noPreference && (
+            <>
+              {/* A label, so tapping anywhere in the box starts typing. */}
+              <label className="budget-amount">
+                <span aria-hidden="true">$</span>
+                <input
+                  id="budget"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={typed}
+                  aria-label="Your max budget"
+                  aria-describedby="budget-hint budget-privacy"
+                  onChange={handleType}
+                  onBlur={finishTyping}
+                  onKeyDown={handleBudgetKey}
+                />
+              </label>
+              <p role="status">
+                {tooHigh && `The most you can set is $${MAX_BUDGET}.`}
+              </p>
+
+              <input
+                className="slider"
+                type="range"
+                min="0"
+                max={MAX_BUDGET}
+                value={budget}
+                // Tells the CSS how much of the line to color in, from 0 to 1.
+                style={{ "--filled": budget / MAX_BUDGET }}
+                aria-label="Max budget slider"
+                aria-valuetext={`$${budget}`}
+                onChange={handleSlide}
+              />
+              <div className="slider-ends" aria-hidden="true">
+                <span>$0</span>
+                <span>${MAX_BUDGET}</span>
+              </div>
+            </>
+          )}
+
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={noPreference}
+              onChange={(event) => setNoPreference(event.target.checked)}
+            />
+            No budget preference
+          </label>
+          {noPreference && <p>Any price works for you.</p>}
         </div>
 
-        {/* The dollar amount is hidden when there is no preference. */}
-        {!noPreference && (
-          <>
-            <div className="budget-amount">
-              <span aria-hidden="true">$</span>
-              <input
-                id="budget"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                value={typed}
-                aria-describedby="budget-hint budget-privacy"
-                onChange={handleType}
-                onBlur={finishTyping}
-                onKeyDown={handleBudgetKey}
-              />
-            </div>
-            <p id="budget-hint" role="status">
-              {tooHigh
-                ? `The most you can set is $${MAX_BUDGET}.`
-                : "Type an amount or use the slider."}
-            </p>
+        <DayTimes days={days} setDays={setDays} />
 
-            <input
-              className="slider"
-              type="range"
-              min="0"
-              max={MAX_BUDGET}
-              value={budget}
-              aria-label="Max budget slider"
-              aria-valuetext={`$${budget}`}
-              onChange={handleSlide}
-            />
-            <div className="slider-ends" aria-hidden="true">
-              <span>$0</span>
-              <span>${MAX_BUDGET}</span>
-            </div>
-          </>
-        )}
-
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={noPreference}
-            onChange={(event) => setNoPreference(event.target.checked)}
-          />
-          No budget preference
-        </label>
-        {noPreference && <p>Any price works for you.</p>}
-
-        <p className="note" id="budget-privacy">
-          Dime never shows anyone&apos;s budget or the group&apos;s limit.
-        </p>
+        <PickMany
+          title="Where do you want to go?"
+          options={areas}
+          picked={pickedAreas}
+          setPicked={setPickedAreas}
+        />
+        <VibeList picked={pickedVibes} setPicked={setPickedVibes} />
       </div>
 
-      <DayTimes days={days} setDays={setDays} />
-
-      <PickMany
-        title="Where do you want to go?"
-        options={areas}
-        picked={pickedAreas}
-        setPicked={setPickedAreas}
-      />
-      <PickMany
-        title="What's the vibe?"
-        options={vibes}
-        picked={pickedVibes}
-        setPicked={setPickedVibes}
-      />
-
-      <div>
+      {/* Lists always show in the same order, not the order you tapped them. */}
+      <YourPicks
+        budget={noPreference ? null : budget}
+        days={days}
+        areas={areas.filter((area) => pickedAreas.includes(area))}
+        vibes={vibeNames.filter((vibe) => pickedVibes.includes(vibe))}
+      >
         <div role="status" className="form-status">
           {error && <p className="note">{error}</p>}
         </div>
@@ -190,7 +196,7 @@ export default function HangoutForm() {
         >
           {isLoading ? "Finding ideas..." : "Create hangout"}
         </button>
-      </div>
+      </YourPicks>
 
       <dialog ref={popup} className="popup" aria-labelledby="popup-title">
         <div className="popup-top">
