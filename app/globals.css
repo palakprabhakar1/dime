@@ -268,6 +268,26 @@ form > .card:first-child { padding-top: 0; border-top: 0; }
 .range { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
 .range select { padding: 0 2px; font-size: 0.9375rem; }
 
+/* Vibes: a list to check, with a drawing for each */
+.vibes { margin: 8px 0 -10px; }
+.vibes label {
+  display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 0;
+  cursor: pointer;
+}
+.vibes label + label { border-top: 1px solid var(--line); }
+.vibes label:hover strong { color: var(--plum); }
+.vibes svg {
+  flex: none; width: 28px; height: 28px; fill: none; stroke: var(--plum);
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.vibes label:has(:checked) svg { fill: var(--coin); }
+.vibes strong, .vibes small { display: block; }
+.vibes strong { font-weight: 600; }
+.vibes small { color: var(--muted); font-size: 0.875rem; }
+.vibes input {
+  flex: none; width: 24px; height: 24px; margin: 0 2px 0 auto; accent-color: var(--plum);
+}
+
 /* "Almost there" pop-up: slides up from the bottom, like a sheet of paper */
 .popup {
   width: 100%; max-width: 480px; margin: auto auto 0;

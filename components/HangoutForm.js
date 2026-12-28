@@ -6,13 +6,13 @@ import { findIdeas } from "../app/hangout/actions";
 import DayTimes from "./DayTimes";
 import { useIdeas } from "./IdeasContext";
 import PickMany from "./PickMany";
+import VibeList from "./VibeList";
 
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
 
-// To add an area or a vibe, add it to its list.
+// To add an area, add it to this list. Vibes are in VibeList.js.
 const areas = ["Northside", "Southside", "Downtown", "Elmwood"];
-const vibes = ["Quick eats", "Outdoors", "Entertainment", "Dine out", "Activities"];
 
 export default function HangoutForm() {
   // The real budget: always a whole number from 0 to MAX_BUDGET.
@@ -177,12 +177,7 @@ export default function HangoutForm() {
         picked={pickedAreas}
         setPicked={setPickedAreas}
       />
-      <PickMany
-        title="What's the vibe?"
-        options={vibes}
-        picked={pickedVibes}
-        setPicked={setPickedVibes}
-      />
+      <VibeList picked={pickedVibes} setPicked={setPickedVibes} />
 
       <div>
         <div role="status" className="form-status">
