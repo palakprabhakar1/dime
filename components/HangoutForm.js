@@ -98,20 +98,25 @@ export default function HangoutForm() {
     <form className="stack" onSubmit={(event) => event.preventDefault()}>
       <div className="card">
         <div className="budget-top">
-          <h2>
-            {noPreference ? (
-              "Your max budget"
-            ) : (
-              <label htmlFor="budget">Your max budget</label>
-            )}
-          </h2>
-          <span className="badge">Only you see this</span>
+          <h2>Your max budget</h2>
+          <span className="badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+              <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+            </svg>
+            Only you see this
+          </span>
         </div>
+        <p id="budget-hint">
+          Everything you&apos;d pay there, with tax and tip. Getting there
+          isn&apos;t included.
+        </p>
 
         {/* The dollar amount is hidden when there is no preference. */}
         {!noPreference && (
           <>
-            <div className="budget-amount">
+            {/* A label, so tapping anywhere in the box starts typing. */}
+            <label className="budget-amount">
               <span aria-hidden="true">$</span>
               <input
                 id="budget"
@@ -119,16 +124,15 @@ export default function HangoutForm() {
                 inputMode="decimal"
                 autoComplete="off"
                 value={typed}
+                aria-label="Your max budget"
                 aria-describedby="budget-hint budget-privacy"
                 onChange={handleType}
                 onBlur={finishTyping}
                 onKeyDown={handleBudgetKey}
               />
-            </div>
-            <p id="budget-hint" role="status">
-              {tooHigh
-                ? `The most you can set is $${MAX_BUDGET}.`
-                : "Type an amount or use the slider."}
+            </label>
+            <p role="status">
+              {tooHigh && `The most you can set is $${MAX_BUDGET}.`}
             </p>
 
             <input
@@ -137,6 +141,8 @@ export default function HangoutForm() {
               min="0"
               max={MAX_BUDGET}
               value={budget}
+              // Tells the CSS how much of the line to color in, from 0 to 1.
+              style={{ "--filled": budget / MAX_BUDGET }}
               aria-label="Max budget slider"
               aria-valuetext={`$${budget}`}
               onChange={handleSlide}
