@@ -25,8 +25,8 @@ body {
   line-height: 1.5;
 }
 
-/* The title font is for page titles, place names and the logo. */
-h1, .place { font-family: var(--heading); font-weight: 800; letter-spacing: -0.03em; }
+/* The title font is for page titles, place names, form sections and the logo. */
+h1, .place, .hangout-form h2 { font-family: var(--heading); font-weight: 800; letter-spacing: -0.03em; }
 h1, h2 { line-height: 1.05; margin: 0; text-wrap: balance; }
 h1 { font-size: 2.375rem; letter-spacing: -0.04em; }
 h2 { font-size: 1.125rem; font-weight: 700; }
@@ -151,8 +151,24 @@ button.button { width: 100%; cursor: pointer; }
 .steps li::marker { color: var(--plum); font: 800 1.25rem var(--heading); }
 .steps p { margin-top: 4px; color: var(--muted); }
 
-/* The first section sits right under the colored top, so it needs no line. */
-form > .card:first-child { padding-top: 0; border-top: 0; }
+/* The hangout form: each section is a plain white card on a pale page. Only
+   "Your picks" has color, so it stands out as the place to finish. */
+.content:has(> .hangout-form) {
+  /* Reaches the bottom of the page, behind the menu. */
+  min-height: 100vh; margin-bottom: -104px; padding: 12px 12px 116px;
+  background: var(--soft);
+}
+.hangout-form, .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.hangout-form h2 { font-size: 1.375rem; letter-spacing: -0.025em; }
+.hangout-form .card { padding: 22px 18px; border: 0; border-radius: 20px; background: var(--card); }
+.picks { padding: 22px 18px 20px; border-radius: 20px; background: var(--pistachio); }
+.picks dl { margin: 14px 0 20px; }
+.picks dl div { padding: 10px 0; border-top: 1px solid #c5de8b; }
+.picks dt, .picks p, .picks .none { color: #46502f; }
+.picks dt, .picks > p { font-size: 0.875rem; }
+.picks dd { margin: 0; font-weight: 600; }
+.picks .none { font-weight: 400; }
+.picks > p { margin-top: 12px; }
 
 /* Filter buttons */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -411,6 +427,36 @@ summary { font-weight: 600; cursor: pointer; }
 }
 
 .number { min-width: 22px; color: var(--plum); font: 800 1.875rem/0.9 var(--heading); }
+
+/* Computers: the color runs edge to edge, the menu moves to the top, and the
+   form sits beside "Your picks". Everything lines up in a 1000px wide area. */
+@media (min-width: 900px) {
+  .app { --side: max(20px, calc((100% - 1000px) / 2)); max-width: none; padding-bottom: 48px; }
+  .logo, .top, .progress, .content { padding-left: var(--side); padding-right: var(--side); }
+  .content { padding-top: 24px; padding-bottom: 24px; }
+  .content:has(> .hangout-form) { margin-bottom: -48px; padding: 24px var(--side) 72px; }
+  .top > *, .content > :not(form) { max-width: 640px; }
+  .progress li { max-width: 170px; }
+  .home .button { max-width: 320px; }
+
+  .nav {
+    position: absolute; top: 4px; bottom: auto; left: auto;
+    right: max(20px, calc((100% - 1000px) / 2)); padding: 0; border: 0; background: none;
+  }
+  .nav ul { padding: 0; }
+  .nav li { flex: none; width: 72px; }
+  .nav a, .nav a:hover { color: var(--ink); }
+  .nav a[aria-current="page"] { color: var(--plum); }
+  .nav a[aria-current="page"] svg { fill: white; }
+
+  .hangout-form { grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+  .cards { gap: 16px; }
+  .hangout-form .card { padding: 28px; }
+  .range { max-width: 420px; }
+  /* Stays in view while you fill in the form. */
+  .picks { position: sticky; top: 24px; padding: 28px 24px 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+  .popup { margin: auto; border-radius: 24px; }
+}
 
 /* Hidden on screen, but still read aloud by screen readers */
 .sr-only {

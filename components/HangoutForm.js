@@ -6,7 +6,8 @@ import { findIdeas } from "../app/hangout/actions";
 import DayTimes from "./DayTimes";
 import { useIdeas } from "./IdeasContext";
 import PickMany from "./PickMany";
-import VibeList from "./VibeList";
+import VibeList, { vibeNames } from "./VibeList";
+import YourPicks from "./YourPicks";
 
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
@@ -95,91 +96,95 @@ export default function HangoutForm() {
   }
 
   return (
-    <form className="stack" onSubmit={(event) => event.preventDefault()}>
-      <div className="card">
-        <div className="budget-top">
-          <h2>Your max budget</h2>
-          <span className="badge">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
-              <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
-            </svg>
-            Only you see this
-          </span>
-        </div>
-        <p id="budget-hint">
-          Everything you&apos;d pay there, with tax and tip. Getting there
-          isn&apos;t included.
-        </p>
+    <form className="hangout-form" onSubmit={(event) => event.preventDefault()}>
+      <div className="cards">
+        <div className="card">
+          <div className="budget-top">
+            <h2>Your max budget</h2>
+            <span className="badge">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+                <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+              </svg>
+              Only you see this
+            </span>
+          </div>
+          <p id="budget-hint">
+            Everything you&apos;d pay there, with tax and tip. Getting there
+            isn&apos;t included.
+          </p>
 
-        {/* The dollar amount is hidden when there is no preference. */}
-        {!noPreference && (
-          <>
-            {/* A label, so tapping anywhere in the box starts typing. */}
-            <label className="budget-amount">
-              <span aria-hidden="true">$</span>
+          {/* The dollar amount is hidden when there is no preference. */}
+          {!noPreference && (
+            <>
+              {/* A label, so tapping anywhere in the box starts typing. */}
+              <label className="budget-amount">
+                <span aria-hidden="true">$</span>
+                <input
+                  id="budget"
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={typed}
+                  aria-label="Your max budget"
+                  aria-describedby="budget-hint budget-privacy"
+                  onChange={handleType}
+                  onBlur={finishTyping}
+                  onKeyDown={handleBudgetKey}
+                />
+              </label>
+              <p role="status">
+                {tooHigh && `The most you can set is $${MAX_BUDGET}.`}
+              </p>
+
               <input
-                id="budget"
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                value={typed}
-                aria-label="Your max budget"
-                aria-describedby="budget-hint budget-privacy"
-                onChange={handleType}
-                onBlur={finishTyping}
-                onKeyDown={handleBudgetKey}
+                className="slider"
+                type="range"
+                min="0"
+                max={MAX_BUDGET}
+                value={budget}
+                // Tells the CSS how much of the line to color in, from 0 to 1.
+                style={{ "--filled": budget / MAX_BUDGET }}
+                aria-label="Max budget slider"
+                aria-valuetext={`$${budget}`}
+                onChange={handleSlide}
               />
-            </label>
-            <p role="status">
-              {tooHigh && `The most you can set is $${MAX_BUDGET}.`}
-            </p>
+              <div className="slider-ends" aria-hidden="true">
+                <span>$0</span>
+                <span>${MAX_BUDGET}</span>
+              </div>
+            </>
+          )}
 
+          <label className="check">
             <input
-              className="slider"
-              type="range"
-              min="0"
-              max={MAX_BUDGET}
-              value={budget}
-              // Tells the CSS how much of the line to color in, from 0 to 1.
-              style={{ "--filled": budget / MAX_BUDGET }}
-              aria-label="Max budget slider"
-              aria-valuetext={`$${budget}`}
-              onChange={handleSlide}
+              type="checkbox"
+              checked={noPreference}
+              onChange={(event) => setNoPreference(event.target.checked)}
             />
-            <div className="slider-ends" aria-hidden="true">
-              <span>$0</span>
-              <span>${MAX_BUDGET}</span>
-            </div>
-          </>
-        )}
+            No budget preference
+          </label>
+          {noPreference && <p>Any price works for you.</p>}
+        </div>
 
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={noPreference}
-            onChange={(event) => setNoPreference(event.target.checked)}
-          />
-          No budget preference
-        </label>
-        {noPreference && <p>Any price works for you.</p>}
+        <DayTimes days={days} setDays={setDays} />
 
-        <p className="note" id="budget-privacy">
-          Dime never shows anyone&apos;s budget or the group&apos;s limit.
-        </p>
+        <PickMany
+          title="Where do you want to go?"
+          options={areas}
+          picked={pickedAreas}
+          setPicked={setPickedAreas}
+        />
+        <VibeList picked={pickedVibes} setPicked={setPickedVibes} />
       </div>
 
-      <DayTimes days={days} setDays={setDays} />
-
-      <PickMany
-        title="Where do you want to go?"
-        options={areas}
-        picked={pickedAreas}
-        setPicked={setPickedAreas}
-      />
-      <VibeList picked={pickedVibes} setPicked={setPickedVibes} />
-
-      <div>
+      {/* Lists always show in the same order, not the order you tapped them. */}
+      <YourPicks
+        budget={noPreference ? null : budget}
+        days={days}
+        areas={areas.filter((area) => pickedAreas.includes(area))}
+        vibes={vibeNames.filter((vibe) => pickedVibes.includes(vibe))}
+      >
         <div role="status" className="form-status">
           {error && <p className="note">{error}</p>}
         </div>
@@ -191,7 +196,7 @@ export default function HangoutForm() {
         >
           {isLoading ? "Finding ideas..." : "Create hangout"}
         </button>
-      </div>
+      </YourPicks>
 
       <dialog ref={popup} className="popup" aria-labelledby="popup-title">
         <div className="popup-top">

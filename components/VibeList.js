@@ -46,6 +46,8 @@ const vibes = [
   },
 ];
 
+export const vibeNames = vibes.map((vibe) => vibe.name);
+
 // A list of vibes to check. "picked" is the list of names that are checked.
 export default function VibeList({ picked, setPicked }) {
   function toggle(name) {

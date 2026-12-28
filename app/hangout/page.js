@@ -7,7 +7,7 @@ export default function HangoutPage() {
     <>
       <div className="top end">
         <h1>Plan a hangout</h1>
-        <p className="lead">Set your budget, when you’re free, where to go, and the vibe.</p>
+        <p className="lead">Tell Dime what works for you. It finds ideas that fit everyone.</p>
       </div>
       <div className="content">
         <HangoutForm />
