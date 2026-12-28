@@ -84,12 +84,8 @@ button.button { width: 100%; cursor: pointer; }
 }
 .text-button:hover { text-decoration: underline; }
 
-/* A section with a thin line above it. "boxed" puts it in a rounded box. */
+/* A section with a thin line above it. */
 .card { padding-top: 20px; border-top: 1px solid var(--line); }
-.card.boxed {
-  padding: 20px; border: 0; border-radius: 20px;
-  background: var(--soft);
-}
 .card p { color: var(--muted); margin-top: 4px; }
 .card > .button, .card > .text-button { margin-top: 12px; }
 
@@ -390,17 +386,27 @@ summary { font-weight: 600; cursor: pointer; }
 .rank-row > .rank-words:first-child { padding: 8px 8px 8px 16px; }
 .quiet { color: var(--muted); font-size: 0.9375rem; }
 
-/* Saved plans */
-.plan-details { display: grid; grid-template-columns: auto 1fr; margin: 16px 0 0; }
-.plan-details dt, .plan-details dd { padding: 10px 0; border-top: 1px solid rgb(58 22 70 / 0.14); }
-.plan-details dt { color: var(--muted); }
-.plan-details dd { margin: 0; font-weight: 600; text-align: right; }
-.card .plan-details + p { padding-top: 10px; border-top: 1px solid rgb(58 22 70 / 0.14); margin: 0; }
-
 /* Saved hangouts */
 .save { margin-top: 16px; }
 .save p { margin-bottom: 8px; color: var(--plum); font-weight: 600; text-align: center; }
 .save p:empty { margin: 0; }
+/* Small tickets. The notches match the page behind them. */
+.saved-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.saved-ticket { display: grid; grid-template-columns: minmax(0, 1fr) 88px; border-radius: 18px; background: var(--soft); }
+.saved-ticket .rank-open { width: 100%; min-height: 88px; padding: 10px 10px 10px 18px; border-radius: 18px; }
+.saved-ticket .rank-words .place { font-size: 1.1875rem; }
+.saved-ticket .rank-details { padding: 0 18px 8px; }
+.saved-ticket .going { margin-top: 6px; }
+.saved-end {
+  position: relative; display: grid; justify-items: center; align-content: start;
+  padding-top: 18px; border-left: 2px dashed #b9a6c1;
+}
+.saved-end::before, .saved-end::after {
+  content: ""; position: absolute; left: -9px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--page);
+}
+.saved-end::before { top: -8px; }
+.saved-end::after { bottom: -8px; }
 .undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
 /* The ranking screen: the list, then the buttons. */
