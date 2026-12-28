@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 // Moves one item to a new spot in a list.
 export function moveItem(list, from, to) {
@@ -9,55 +10,77 @@ export function moveItem(list, from, to) {
   return next;
 }
 
-// Lets people drag cards in a list. While you drag, cards only slide around
-// on screen. The real order changes once, when you let go.
-// "line" is how many cards sit above the limit line.
-export function useDragOrder({ ids, line, onDrop }) {
+// Lets people drag cards in a list. The spots stay still, and the cards slide
+// between them. The real order changes once, when you let go.
+// "onStart" runs just before the first move, so the list can close anything open.
+export function useDragOrder({ onStart, onDrop }) {
   const listRef = useRef(null);
   const pointer = useRef(null); // Where the finger or mouse is right now.
-  const [drag, setDrag] = useState(null); // null means nothing is moving.
-
-  const order = drag ? moveItem(ids, drag.from, drag.to) : ids;
+  // null means nothing is pressed. "isLive" turns true once the card moves,
+  // so a plain tap still counts as a tap.
+  const [drag, setDrag] = useState(null);
 
   function startDrag(event, from) {
     if (event.button !== 0 || drag) return;
-    // Measure everything once, so we know where each card can go.
-    const items = [...listRef.current.children];
-    const boxes = items.map((item) => ({
-      key: item.dataset.id ?? "line",
-      top: item.offsetTop,
-      height: item.offsetHeight,
-    }));
-    pointer.current = { id: event.pointerId, y: event.clientY };
-    setDrag({ from, to: from, moved: 0, startY: event.clientY + scrollY, boxes });
+    const y = event.clientY;
+    pointer.current = { id: event.pointerId, y, startY: y + scrollY };
+    setDrag({ from, to: from, isLive: false });
   }
 
-  // Works out which spot the card is over.
+  // Measures every spot, so we know where each card can go.
+  function measure() {
+    const spots = [...listRef.current.querySelectorAll("[data-id]")];
+    const pressed = spots[drag.from];
+    const before = pressed.offsetTop;
+    flushSync(onStart);
+    // Closing something above moves the card, so keep it under your finger.
+    pointer.current.startY += pressed.offsetTop - before;
+    return {
+      ...drag,
+      isLive: true,
+      tops: spots.map((spot) => spot.offsetTop),
+      height: pressed.offsetHeight,
+    };
+  }
+
+  // Works out which spot the card is closest to.
   const followPointer = useEffectEvent(() => {
-    const moved = pointer.current.y + scrollY - drag.startY;
-    const cards = drag.boxes.filter((box) => box.key !== "line");
-    const { top, height } = cards[drag.from];
-    const middle = (box) => box.top + box.height / 2;
-    let to = drag.from;
-    cards.forEach((box, index) => {
-      if (index > drag.from && top + height + moved > middle(box)) to = index;
-    });
-    // Going up, stop at the highest card we have passed.
-    const passed = cards.findIndex(
-      (box, index) => index < drag.from && top + moved < middle(box)
-    );
-    if (passed !== -1) to = passed;
-    setDrag({ ...drag, moved, to });
+    const getDistance = () => pointer.current.y + scrollY - pointer.current.startY;
+    if (!drag.isLive && Math.abs(getDistance()) < 5) return;
+    const current = drag.isLive ? drag : measure();
+    const { from, tops } = current;
+    // Don't let the card leave the list.
+    const lowest = tops[0] - tops[from] - 12;
+    const highest = tops.at(-1) - tops[from] + 12;
+    const moved = Math.min(Math.max(getDistance(), lowest), highest);
+    const gaps = tops.map((top) => Math.abs(top - tops[from] - moved));
+    setDrag({ ...current, moved, to: gaps.indexOf(Math.min(...gaps)) });
+  });
+
+  // Scrolls the page when you drag near the top or bottom of the screen.
+  const scrollNearEdge = useEffectEvent(() => {
+    if (!drag.isLive) return;
+    const { y } = pointer.current;
+    const speed = y < 90 ? -9 : y > innerHeight - 150 ? 9 : 0;
+    const before = scrollY;
+    if (speed) scrollBy(0, speed);
+    if (scrollY !== before) followPointer();
   });
 
   const endDrag = useEffectEvent((shouldKeep) => {
+    if (drag.isLive) {
+      // Letting go of a mouse also counts as a click, so ignore that one.
+      const ignore = (event) => event.stopPropagation();
+      window.addEventListener("click", ignore, { capture: true });
+      setTimeout(() => window.removeEventListener("click", ignore, { capture: true }));
+    }
     if (shouldKeep && drag.to !== drag.from) onDrop(drag.from, drag.to);
     setDrag(null);
   });
 
-  const isDragging = drag !== null;
+  const isPressed = drag !== null;
   useEffect(() => {
-    if (!isDragging) return;
+    if (!isPressed) return;
     const isSame = (event) => event.pointerId === pointer.current.id;
 
     const onMove = (event) => {
@@ -69,17 +92,12 @@ export function useDragOrder({ ids, line, onDrop }) {
     const onCancel = (event) => isSame(event) && endDrag(false);
     const onKey = (event) => event.key === "Escape" && endDrag(false);
 
-    // Scrolls the page when you drag near the top or bottom of the screen.
     let frame;
-    const scroll = () => {
-      const { y } = pointer.current;
-      const speed = y < 90 ? -9 : y > innerHeight - 150 ? 9 : 0;
-      const before = scrollY;
-      if (speed) scrollBy(0, speed);
-      if (scrollY !== before) followPointer();
-      frame = requestAnimationFrame(scroll);
+    const onFrame = () => {
+      scrollNearEdge();
+      frame = requestAnimationFrame(onFrame);
     };
-    frame = requestAnimationFrame(scroll);
+    frame = requestAnimationFrame(onFrame);
 
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
@@ -92,34 +110,26 @@ export function useDragOrder({ ids, line, onDrop }) {
       window.removeEventListener("pointercancel", onCancel);
       window.removeEventListener("keydown", onKey);
     };
-  }, [isDragging]);
+  }, [isPressed]);
 
-  // How far each card (and the line) slides to show the new order.
-  const shifts = {};
-  if (drag) {
-    const find = (key) => drag.boxes.find((box) => box.key === String(key));
-    const hasLine = find("line") !== undefined;
-    const gap =
-      drag.boxes.length > 1
-        ? drag.boxes[1].top - drag.boxes[0].top - drag.boxes[0].height
-        : 0;
-    const keys = hasLine
-      ? [...order.slice(0, line), "line", ...order.slice(line)]
-      : order;
-    let top = drag.boxes[0].top;
-    for (const key of keys) {
-      const box = find(key);
-      shifts[key] = top - box.top;
-      top += box.height + gap;
-    }
+  const live = drag?.isLive ? drag : null;
+
+  // How far a card slides to make room for the one you're dragging.
+  function getShift(index) {
+    if (!live) return 0;
+    const { from, to, tops, moved } = live;
+    if (index === from) return moved;
+    if (index > from && index <= to) return tops[index - 1] - tops[index];
+    if (index < from && index >= to) return tops[index + 1] - tops[index];
+    return 0;
   }
 
   return {
     listRef,
     startDrag,
-    order,
-    shifts,
-    draggedId: drag ? ids[drag.from] : null,
-    moved: drag ? drag.moved : 0,
+    getShift,
+    draggedIndex: live ? live.from : null,
+    // The grey space where the card will land.
+    space: live ? { top: live.tops[live.to], height: live.height } : null,
   };
 }

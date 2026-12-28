@@ -48,6 +48,15 @@ const vibes = [
 
 export const vibeNames = vibes.map((vibe) => vibe.name);
 
+// The drawing for one vibe. The words beside it say the same thing.
+export function VibeIcon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      {vibes.find((vibe) => vibe.name === name)?.drawing}
+    </svg>
+  );
+}
+
 // A list of vibes to check. "picked" is the list of names that are checked.
 export default function VibeList({ picked, setPicked }) {
   function toggle(name) {
@@ -63,11 +72,9 @@ export default function VibeList({ picked, setPicked }) {
       <h2 id="vibes-title">What&apos;s the vibe?</h2>
       <p>Pick any. Your friends&apos; picks count too.</p>
       <div className="vibes" role="group" aria-labelledby="vibes-title">
-        {vibes.map(({ name, about, drawing }) => (
+        {vibes.map(({ name, about }) => (
           <label key={name}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              {drawing}
-            </svg>
+            <VibeIcon name={name} />
             <span>
               <strong>{name}</strong>
               <small>{about}</small>

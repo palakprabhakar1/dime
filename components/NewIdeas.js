@@ -42,13 +42,17 @@ export default function NewIdeas({ groupSize, onNewIdeas }) {
   }
 
   if (swapsLeft === 0) {
-    return <p className="lead">Your group has used both of its new lists.</p>;
+    return (
+      <div className="panel">
+        <p>Your group has used both of its new lists.</p>
+      </div>
+    );
   }
 
   const needed = Math.floor(groupSize / 2) + 1; // More than half.
 
   return (
-    <div className="new-ideas">
+    <div className="panel">
       <button
         type="button"
         className="button outline"

@@ -82,6 +82,24 @@ export default function IdeaList({ friends }) {
 
   const canRank = ideas.length > 1;
   const maxPicks = getMaxPicks(ideas.length);
+  const hasLine = maxPicks < ideas.length;
+
+  // The sentence above the list.
+  function getHint() {
+    if (!canRank) return "Prices are per person.";
+    if (isDone)
+      return hasLine
+        ? "Your friends never see what's below the line."
+        : "Your friends never see your ranking.";
+    return [
+      swapsLeft < MAX_SWAPS && "Here's your new list.",
+      "Drag the dots to reorder.",
+      hasLine && `Only your top ${maxPicks} count.`,
+      "Prices are per person.",
+    ]
+      .filter(Boolean)
+      .join(" ");
+  }
 
   return (
     <>
@@ -98,85 +116,91 @@ export default function IdeaList({ friends }) {
           showStatus={canRank}
           onEveryoneDone={showFinal}
         />
-        {canRank && !isDone && (
-          <p className="lead">
-            {swapsLeft < MAX_SWAPS && "Here's your new list. "}
-            Drag the dots to put your favorites on top.
-            {maxPicks < ideas.length && ` Only your top ${maxPicks} count.`}
-          </p>
-        )}
       </div>
 
-      <div className="stack content">
+      <div className="content rank-page">
         <p className="sr-only" role="status">
           {message}
         </p>
 
-        <RankList
-          ideas={ideas}
-          maxPicks={maxPicks}
-          isLocked={isDone}
-          onMove={move}
-        />
-
-        {/* Never suggest a bigger budget here: it would hint at someone's limit. */}
-        {ideas.length < 3 && (
-          <p className="lead">
-            Want more ideas? Try another area, vibe, or day, or a longer time.
-          </p>
-        )}
-
-        {error && (
-          <p className="note" role="alert">
-            {error}
-          </p>
-        )}
-        {/* With only one idea there is nothing to rank, so you can go right on. */}
-        {(ideas.length === 1 || (isDone && friendsDone)) && (
-          <button type="button" className="button" onClick={showFinal}>
-            {isLoading ? "Adding up the votes…" : "See the final hangout"}
-          </button>
-        )}
-        {canRank && (
-          <div>
-            <button
-              type="button"
-              className={isDone ? "button outline" : "button"}
-              onClick={toggleDone}
-            >
-              {isDone ? "Change my ranking" : "I'm done ranking"}
-            </button>
-          </div>
-        )}
-
-        {!isDone && (
-          <NewIdeas
-            key={seenIds.join("-")}
-            groupSize={friends.length + 1}
-            onNewIdeas={() => {
-              setMessage("Your group agreed. Here are your new ideas.");
-              scrollTo(0, 0);
-            }}
+        <div>
+          <p className="lead">{getHint()}</p>
+          <RankList
+            key={seenIds.join("-")} // A new list starts with everything closed.
+            ideas={ideas}
+            maxPicks={maxPicks}
+            isLocked={isDone}
+            onMove={move}
           />
-        )}
+          {/* Never suggest a bigger budget here: it would hint at someone's limit. */}
+          {ideas.length < 3 && (
+            <p className="lead">
+              Want more ideas? Try another area, vibe, or day, or a longer time.
+            </p>
+          )}
+        </div>
 
-        <details className="card">
-          <summary>How did Dime pick these?</summary>
-          <p>
-            Each idea works for everyone&apos;s budget and is open when
-            you&apos;re all free. It&apos;s in an area, and has a vibe, that
-            someone in your group picked. The most popular matches come first,
-            and everyone counts the same. You&apos;ll see eight ideas at most,
-            and prices are per person.
+        {/* On computers, this sits beside the list. */}
+        <aside className="stack">
+          <div className="panel">
+            {error && (
+              <p className="note" role="alert">
+                {error}
+              </p>
+            )}
+            {/* With only one idea there is nothing to rank, so you can go right on. */}
+            {(!canRank || (isDone && friendsDone)) && (
+              <button type="button" className="button" onClick={showFinal}>
+                {isLoading ? "Adding up the votes…" : "See the final hangout"}
+              </button>
+            )}
+            {canRank && (
+              <button
+                type="button"
+                className={isDone ? "button outline" : "button"}
+                onClick={toggleDone}
+              >
+                {isDone ? "Change my ranking" : "I'm done ranking"}
+              </button>
+            )}
+            {canRank && !friendsDone && (
+              <p>
+                {isDone
+                  ? "The final hangout opens when everyone's done."
+                  : "You can still change it afterward."}
+              </p>
+            )}
+          </div>
+
+          {!isDone && (
+            <NewIdeas
+              key={seenIds.join("-")}
+              groupSize={friends.length + 1}
+              onNewIdeas={() => {
+                setMessage("Your group agreed. Here are your new ideas.");
+                scrollTo(0, 0);
+              }}
+            />
+          )}
+
+          <details className="card">
+            <summary>How did Dime pick these?</summary>
+            <p>
+              Each idea works for everyone&apos;s budget and is open when
+              you&apos;re all free. It&apos;s in an area, and has a vibe, that
+              someone in your group picked. The most popular matches come first,
+              and everyone counts the same. You&apos;ll see eight ideas at most,
+              and prices are per person.
+            </p>
+          </details>
+
+          <p className="note">
+            Sample data: your friends User 1 and User 2, these places, and the
+            prices are made up.
+            {!isDone && " If you ask for new ideas, User 1 always agrees."}
+            {canRank && " User 2 finishes ranking a few seconds after you."}
           </p>
-        </details>
-
-        <p className="note">
-          Sample data: your friends User 1 and User 2, these places, and the
-          prices are made up.
-          {!isDone && " If you ask for new ideas, User 1 always agrees."}
-          {canRank && " User 2 finishes ranking a few seconds after you."}
-        </p>
+        </aside>
       </div>
     </>
   );
