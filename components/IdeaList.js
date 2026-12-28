@@ -163,9 +163,11 @@ export default function IdeaList({ friends }) {
         <details className="card">
           <summary>How did Dime pick these?</summary>
           <p>
-            Each idea works for everyone&apos;s budget, is in an area you
-            picked, and is open when you&apos;re all free. Vibes your group
-            likes come first, and you&apos;ll see eight ideas at most. Prices are per person.
+            Each idea works for everyone&apos;s budget and is open when
+            you&apos;re all free. It&apos;s in an area, and has a vibe, that
+            someone in your group picked. The most popular matches come first,
+            and everyone counts the same. You&apos;ll see eight ideas at most,
+            and prices are per person.
           </p>
         </details>
 

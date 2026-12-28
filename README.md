@@ -24,6 +24,8 @@ Dime uses the lowest budget in the group to choose ideas, but never shows that n
 
 ## How the group picks
 
+Dime looks in every area and vibe someone in the group picked, and puts the most popular matches first. The person planning doesn't get extra say.
+
 With six to eight ideas, everyone's top five count, worth 5, 4, 3, 2, and 1 points. With three to five ideas, the top three count, worth 3, 2, and 1. The rest get nothing. The most points wins, and ties go to the idea with more first places. If it's still tied, the group sees all the winners. Dime shows the final order but not the points, because they could hint at who voted for what.
 
 ## What's next

@@ -13,7 +13,7 @@ export default function PickMany({ title, options, picked, setPicked }) {
   return (
     <div className="card">
       <h2>{title}</h2>
-      <p>Pick any that work.</p>
+      <p>Pick any. Your friends&apos; picks count too.</p>
       <div className="filters" role="group" aria-label={title}>
         {options.map((name) => (
           <button
