@@ -1,4 +1,5 @@
 import { showDate, showRange } from "../lib/format";
+import PlaceButton from "./PlaceButton";
 import PriceCoin from "./PriceCoin";
 
 // The winning plan, drawn as a ticket. Anything between the tags goes on the
@@ -24,6 +25,7 @@ export default function Ticket({ plan, children }) {
             </div>
           ))}
         </dl>
+        <PlaceButton plan={plan} />
       </div>
       <div className="ticket-end">
         <PriceCoin price={plan.price} size={88} each />

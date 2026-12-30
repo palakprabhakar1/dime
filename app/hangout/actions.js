@@ -5,7 +5,7 @@ import { pickIdeas } from "../../lib/pickIdeas";
 import { pickWinners, sampleRanking } from "../../lib/pickWinners";
 import { MAX_IDEAS, MAX_SWAPS, getMaxPicks } from "../../lib/rankingRules";
 import { sampleFriends } from "../../data/sampleFriends";
-import { sampleIdeas } from "../../data/sampleIdeas";
+import { samplePlaces } from "../../data/samplePlaces";
 
 // Never trust what a browser sends: check it has the shape we expect.
 function isValid(answers) {
@@ -40,7 +40,7 @@ export async function findIdeas(answers, seenIds = []) {
   return pickIdeas({
     answers,
     friends: sampleFriends,
-    ideas: sampleIdeas.filter((idea) => !seenIds.includes(idea.id)),
+    ideas: samplePlaces.filter((idea) => !seenIds.includes(idea.id)),
   });
 }
 
@@ -54,7 +54,7 @@ export async function findWinners(ranking, ideaIds) {
     new Set(list).size === list.length; // No repeats.
 
   const ideas = isIdList(ideaIds, MAX_IDEAS)
-    ? sampleIdeas.filter((idea) => ideaIds.includes(idea.id))
+    ? samplePlaces.filter((idea) => ideaIds.includes(idea.id))
     : [];
   const isValidRanking =
     ideas.length > 0 &&

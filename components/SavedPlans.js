@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { getVibes } from "../lib/vibes";
 import OpenButton from "./OpenButton";
+import PlaceButton from "./PlaceButton";
 import PriceCoin from "./PriceCoin";
 import { getKey, useSavedPlans } from "./useSavedPlans";
 
@@ -67,14 +68,17 @@ export default function SavedPlans() {
                     <p>{plan.about}</p>
                     <p className="tags">{getVibes(plan).join(", ")}</p>
                     <p className="going">Going: {plan.people.join(", ")}</p>
-                    <button
-                      type="button"
-                      className="text-button"
-                      aria-label={`Remove ${plan.name}`}
-                      onClick={() => remove(plan)}
-                    >
-                      Remove
-                    </button>
+                    <div className="saved-actions">
+                      <PlaceButton plan={plan} />
+                      <button
+                        type="button"
+                        className="text-button"
+                        aria-label={`Remove ${plan.name}`}
+                        onClick={() => remove(plan)}
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 </div>
                 {/* The tear-off end, like the ticket on the final page. */}

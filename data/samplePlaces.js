@@ -1,8 +1,9 @@
-// Made-up sample hangout ideas, not real places or prices.
+// Made-up sample places, not real ones. Hangout ideas and deals both use these.
 // To add one, copy a { ... } block and change it. Price is per person.
+// "menu" is optional: a few popular things, each with its price.
 // "vibe" is the main one. Add "alsoVibes" if a place fits others too.
 // Keep a few free or cheap ideas in every area, so results never hint at a budget.
-export const sampleIdeas = [
+export const samplePlaces = [
   {
     id: 1,
     name: "Creekside Bagels",
@@ -13,6 +14,11 @@ export const sampleIdeas = [
     price: 7,
     opens: 8,
     closes: 20,
+    menu: [
+      { item: "Bagel with cream cheese", price: 4 },
+      { item: "Egg and cheese bagel", price: 7 },
+      { item: "Drip coffee", price: 3 },
+    ],
   },
   {
     id: 2,
@@ -33,6 +39,10 @@ export const sampleIdeas = [
     price: 5,
     opens: 17,
     closes: 24,
+    menu: [
+      { item: "Trivia entry", price: 5 },
+      { item: "Soda", price: 3 },
+    ],
   },
   {
     id: 4,
@@ -43,6 +53,11 @@ export const sampleIdeas = [
     price: 22,
     opens: 12,
     closes: 23,
+    menu: [
+      { item: "Roast chicken plate", price: 22 },
+      { item: "Mushroom pasta", price: 19 },
+      { item: "House salad", price: 11 },
+    ],
   },
   {
     id: 5,
@@ -53,6 +68,10 @@ export const sampleIdeas = [
     price: 4,
     opens: 10,
     closes: 23,
+    menu: [
+      { item: "Table for the day", price: 4 },
+      { item: "Tea or cocoa", price: 3 },
+    ],
   },
   {
     id: 6,
@@ -63,6 +82,11 @@ export const sampleIdeas = [
     price: 8,
     opens: 10,
     closes: 26,
+    menu: [
+      { item: "Two tacos", price: 8 },
+      { item: "Bean burrito", price: 9 },
+      { item: "Chips and salsa", price: 4 },
+    ],
   },
   {
     id: 7,
@@ -88,12 +112,17 @@ export const sampleIdeas = [
   {
     id: 9,
     name: "Noodle Night",
-    about: "Student dinner special",
+    about: "Big bowls of noodles",
     vibe: "Dine out",
     area: "Southside",
     price: 14,
     opens: 12,
     closes: 23,
+    menu: [
+      { item: "Student noodle bowl", price: 14 },
+      { item: "Garlic noodles", price: 15 },
+      { item: "Cucumber salad", price: 6 },
+    ],
   },
   {
     id: 10,
@@ -104,6 +133,10 @@ export const sampleIdeas = [
     price: 10,
     opens: 12,
     closes: 26,
+    menu: [
+      { item: "Tokens for the night", price: 10 },
+      { item: "One pinball game", price: 1 },
+    ],
   },
   {
     id: 11,
@@ -114,6 +147,11 @@ export const sampleIdeas = [
     price: 9,
     opens: 11,
     closes: 22,
+    menu: [
+      { item: "Eight pork dumplings", price: 9 },
+      { item: "Eight veggie dumplings", price: 9 },
+      { item: "Hot and sour soup", price: 5 },
+    ],
   },
   {
     id: 12,
@@ -128,12 +166,17 @@ export const sampleIdeas = [
   {
     id: 13,
     name: "Starlight Cinema",
-    about: "Student tickets with ID",
+    about: "New movies on a big screen",
     vibe: "Entertainment",
     area: "Downtown",
     price: 10,
     opens: 12,
     closes: 26,
+    menu: [
+      { item: "Student ticket", price: 10 },
+      { item: "Regular ticket", price: 15 },
+      { item: "Small popcorn", price: 6 },
+    ],
   },
   {
     id: 14,
@@ -144,6 +187,11 @@ export const sampleIdeas = [
     price: 28,
     opens: 17,
     closes: 23,
+    menu: [
+      { item: "Steak and fries", price: 28 },
+      { item: "Lemon risotto", price: 24 },
+      { item: "Soup of the day", price: 10 },
+    ],
   },
   {
     id: 15,
@@ -154,6 +202,10 @@ export const sampleIdeas = [
     price: 13,
     opens: 12,
     closes: 26,
+    menu: [
+      { item: "One game with shoes", price: 13 },
+      { item: "Extra game", price: 8 },
+    ],
   },
   {
     id: 16,
@@ -165,6 +217,11 @@ export const sampleIdeas = [
     price: 6,
     opens: 11,
     closes: 23,
+    menu: [
+      { item: "Two scoops in a cone", price: 6 },
+      { item: "One scoop", price: 4 },
+      { item: "Ice cream sandwich", price: 7 },
+    ],
   },
   {
     id: 17,
@@ -196,6 +253,11 @@ export const sampleIdeas = [
     price: 15,
     opens: 12,
     closes: 23,
+    menu: [
+      { item: "Half of two pizzas", price: 15 },
+      { item: "Whole cheese pizza", price: 18 },
+      { item: "Garlic knots", price: 6 },
+    ],
   },
   {
     id: 20,
@@ -206,6 +268,10 @@ export const sampleIdeas = [
     price: 12,
     opens: 11,
     closes: 22,
+    menu: [
+      { item: "Small canvas and paints", price: 12 },
+      { item: "Large canvas and paints", price: 20 },
+    ],
   },
   {
     id: 21,
@@ -216,6 +282,10 @@ export const sampleIdeas = [
     price: 5,
     opens: 9,
     closes: 22,
+    menu: [
+      { item: "Pot of tea", price: 5 },
+      { item: "Butter cookie", price: 2 },
+    ],
   },
   {
     id: 22,
@@ -226,6 +296,10 @@ export const sampleIdeas = [
     price: 6,
     opens: 11,
     closes: 22,
+    menu: [
+      { item: "Slice of honey pie", price: 6 },
+      { item: "Slice with ice cream", price: 8 },
+    ],
   },
   {
     id: 23,
@@ -236,6 +310,10 @@ export const sampleIdeas = [
     price: 7,
     opens: 11,
     closes: 25,
+    menu: [
+      { item: "Milk tea with boba", price: 7 },
+      { item: "Fruit tea", price: 6 },
+    ],
   },
   {
     id: 24,
@@ -246,6 +324,10 @@ export const sampleIdeas = [
     price: 4,
     opens: 12,
     closes: 26,
+    menu: [
+      { item: "Two warm cookies", price: 4 },
+      { item: "Box of six", price: 10 },
+    ],
   },
   {
     id: 25,
@@ -256,6 +338,10 @@ export const sampleIdeas = [
     price: 5,
     opens: 7,
     closes: 21,
+    menu: [
+      { item: "Any coffee", price: 5 },
+      { item: "Banana bread", price: 4 },
+    ],
   },
   {
     id: 26,
@@ -266,6 +352,10 @@ export const sampleIdeas = [
     price: 7,
     opens: 12,
     closes: 23,
+    menu: [
+      { item: "Three mochi", price: 7 },
+      { item: "Mochi and tea", price: 10 },
+    ],
   },
   {
     id: 27,
@@ -276,5 +366,63 @@ export const sampleIdeas = [
     price: 5,
     opens: 9,
     closes: 22,
+    menu: [
+      { item: "Hot cocoa", price: 5 },
+      { item: "Iced cocoa", price: 5 },
+    ],
+  },
+  {
+    id: 28,
+    name: "Corner Cup Coffee",
+    about: "Coffee and matcha by campus",
+    vibe: "Drinks",
+    area: "Southside",
+    price: 6,
+    opens: 7,
+    closes: 20,
+    menu: [
+      { item: "Iced matcha", price: 6 },
+      { item: "Latte", price: 5 },
+    ],
+  },
+  {
+    id: 29,
+    name: "Slice Stop Pizza",
+    about: "Big slices, ready fast",
+    vibe: "Quick eats",
+    area: "Southside",
+    price: 6,
+    opens: 11,
+    closes: 26,
+    menu: [
+      { item: "Cheese slice", price: 6 },
+      { item: "Veggie slice", price: 6 },
+      { item: "Two slices and a soda", price: 13 },
+    ],
+  },
+  {
+    id: 30,
+    name: "Sunset Trail Hike",
+    about: "A hill walk with a bay view",
+    vibe: "Outdoors",
+    alsoVibes: ["Activities"],
+    area: "Elmwood",
+    price: 0,
+    opens: 8,
+    closes: 20,
+  },
+  {
+    id: 31,
+    name: "Froyo Central",
+    about: "Swirl your own frozen yogurt",
+    vibe: "Desserts",
+    area: "Downtown",
+    price: 9.50,
+    opens: 12,
+    closes: 23,
+    menu: [
+      { item: "Large cup with toppings", price: 9.50 },
+      { item: "Small cup", price: 6 },
+    ],
   },
 ];

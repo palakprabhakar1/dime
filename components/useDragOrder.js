@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 
 // Moves one item to a new spot in a list.
 export function moveItem(list, from, to) {
@@ -12,8 +11,7 @@ export function moveItem(list, from, to) {
 
 // Lets people drag cards in a list. The spots stay still, and the cards slide
 // between them. The real order changes once, when you let go.
-// "onStart" runs just before the first move, so the list can close anything open.
-export function useDragOrder({ onStart, onDrop }) {
+export function useDragOrder({ onDrop }) {
   const listRef = useRef(null);
   const pointer = useRef(null); // Where the finger or mouse is right now.
   // null means nothing is pressed. "isLive" turns true once the card moves,
@@ -31,10 +29,6 @@ export function useDragOrder({ onStart, onDrop }) {
   function measure() {
     const spots = [...listRef.current.querySelectorAll("[data-id]")];
     const pressed = spots[drag.from];
-    const before = pressed.offsetTop;
-    flushSync(onStart);
-    // Closing something above moves the card, so keep it under your finger.
-    pointer.current.startY += pressed.offsetTop - before;
     return {
       ...drag,
       isLive: true,

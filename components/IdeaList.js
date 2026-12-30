@@ -86,14 +86,14 @@ export default function IdeaList({ friends }) {
 
   // The sentence above the list.
   function getHint() {
-    if (!canRank) return "Prices are per person.";
+    if (!canRank) return "Tap the place to see more. Prices are per person.";
     if (isDone)
       return hasLine
         ? "Your friends never see what's below the line."
         : "Your friends never see your ranking.";
     return [
       swapsLeft < MAX_SWAPS && "Here's your new list.",
-      "Drag the dots to reorder.",
+      "Tap a place to see more, or drag the dots to reorder.",
       hasLine && `Only your top ${maxPicks} count.`,
       "Prices are per person.",
     ]
