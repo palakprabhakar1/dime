@@ -54,8 +54,8 @@ export default function FinalPlan({ names }) {
           <h2 className="place">Who&apos;s going</h2>
           <People names={names} />
           <p className="note">
-            Sample data: your friends, their votes, these places, and the prices
-            are made up. Nothing has been booked.
+            Sample group: your friends and their votes are made up. The place is
+            real, but nothing has been booked. Check its hours before you go.
           </p>
         </div>
       </div>

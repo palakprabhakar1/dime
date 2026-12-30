@@ -7,6 +7,7 @@ import NavIcon from "./NavIcon";
 // To add a tab, add a line here and a drawing in NavIcon.js.
 const tabs = [
   { href: "/", label: "Home", icon: "home" },
+  { href: "/explore", label: "Explore", icon: "explore" },
   { href: "/hangout", label: "Plan", icon: "plan" },
   { href: "/deals", label: "Deals", icon: "deals" },
   { href: "/profile", label: "Profile", icon: "profile" },

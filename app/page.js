@@ -5,7 +5,7 @@ import Coin from "../components/Coin";
 const steps = [
   {
     title: "Share your preferences",
-    text: "Pick a date, an area, and the most you want to spend.",
+    text: "Pick your days, your vibes, and the most you want to spend.",
   },
   {
     title: "Get up to eight ideas",

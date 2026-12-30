@@ -1,6 +1,12 @@
 // The drawings for the bottom navigation. Each one is a 24 by 24 picture.
 const drawings = {
   home: <path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" />,
+  explore: (
+    <>
+      <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z" />
+      <circle cx="12" cy="10" r="2.2" />
+    </>
+  ),
   plan: (
     <>
       <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />

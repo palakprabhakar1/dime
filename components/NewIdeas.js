@@ -20,7 +20,7 @@ export default function NewIdeas({ groupSize, onNewIdeas }) {
       }
       // Keep the list they have, and don't use up one of their tries.
       setNotice(
-        "You've seen everything for these choices. Try another area, vibe, or day."
+        "You've seen everything for these choices. Try another vibe or day."
       );
     } catch {
       setNotice("Something went wrong. Please try again.");
