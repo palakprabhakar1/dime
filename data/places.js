@@ -932,9 +932,6 @@ export const places = [
     lon: -122.25877,
     walk: 5,
     price: null,
-    menu: [
-      { item: "First visit with rentals, until Jan 15", price: "$15" },
-    ],
     hours: "Daily noon-10pm",
     laterHours: { from: "2027-01-19", hours: "Mon-Fri 1pm-11pm; Sat-Sun 11am-11pm" },
     website: "https://www.mosaicboulders.com/",
@@ -1085,9 +1082,12 @@ export const places = [
     lat: 37.87095,
     lon: -122.26643,
     walk: 9,
-    price: null,
+    price: 18,
+    order: "an adult ticket",
     menu: [
       { item: "Cal students", price: "Free" },
+      { item: "Other students", price: "$12" },
+      { item: "Adults", price: "$18" },
     ],
     hours: "Wed-Sun 11am-5pm; Mon-Tue closed",
     laterHours: { from: "2027-01-18", hours: "Wed-Sun 11am-7pm; Mon-Tue closed" },

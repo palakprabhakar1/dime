@@ -138,6 +138,12 @@ button.button { width: 100%; cursor: pointer; }
   flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor;
   stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
+.deal small { display: block; margin-top: 2px; color: var(--ink); font-size: 0.8125rem; font-weight: 400; }
+.deal-section > .quiet { margin-top: 4px; }
+.deal-section > .place-list { margin-top: 14px; }
+.deal-section + .deal-section { margin-top: 12px; }
+.place-row h3.place { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.deal-line { display: block; width: fit-content; margin-top: 4px; padding: 2px 8px; border-radius: 6px; background: var(--coin); color: var(--ink); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
 
 /* Bottom navigation */
 .nav {
@@ -446,7 +452,9 @@ button.deal:hover { background: var(--chip); }
 .menu-items li { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .menu-items li:first-child { padding-top: 0; }
 .menu-items b { font-variant-numeric: tabular-nums; }
-.place-deal { display: flex; align-items: center; gap: 16px; }
+.place-deal { display: flex; align-items: flex-start; gap: 16px; }
+.place-deal + .place-deal { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.place-deal p { margin-top: 4px; }
 .place-deal h3 { margin: 0; font-size: 1.0625rem; line-height: 1.35; }
 .place-page-end {
   flex: none; display: grid; gap: 10px; padding: 12px 20px calc(16px + env(safe-area-inset-bottom));
@@ -622,7 +630,7 @@ summary { font-weight: 600; cursor: pointer; }
 
 /* Not in your top picks, once you're done ranking */
 .left-out .rank-card { background: #f1f1f1; border-color: #e4e4e4; }
-.left-out .place, .left-out .when, .left-out .rank-details, .left-out .reason { color: #5e5e5e; }
+.left-out .place, .left-out .when, .left-out .rank-details, .left-out .reason, .left-out .deal-line { color: #5e5e5e; }
 .left-out .vibe-icon { stroke: #5e5e5e; }
 .left-out .coin { filter: grayscale(1); opacity: 0.65; }
 

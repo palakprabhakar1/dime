@@ -1,21 +1,6 @@
-// Made-up places that the sample deals use. City Mural Walk is here for hangouts
-// saved before Dime had real places. Real ones are in places.js.
-// Hangout ideas never come from this list, and it can go once deals are real.
+// A made-up place from before Dime had real ones. It's only here so hangouts
+// saved back then still open. It's never a hangout idea.
 export const samplePlaces = [
-  {
-    id: 9,
-    name: "Noodle Night",
-    about: "Big bowls of noodles",
-    vibe: "Dine out",
-    area: "Southside",
-    price: 14,
-    hours: "Daily noon-11pm",
-    menu: [
-      { item: "Student noodle bowl", price: 14 },
-      { item: "Garlic noodles", price: 15 },
-      { item: "Cucumber salad", price: 6 },
-    ],
-  },
   {
     id: 12,
     name: "City Mural Walk",
@@ -24,69 +9,5 @@ export const samplePlaces = [
     area: "Downtown",
     price: 0,
     hours: "Daily 8am-9pm",
-  },
-  {
-    id: 13,
-    name: "Starlight Cinema",
-    about: "New movies on a big screen",
-    vibe: "Entertainment",
-    area: "Downtown",
-    price: 10,
-    hours: "Daily noon-2am",
-    menu: [
-      { item: "Student ticket", price: 10 },
-      { item: "Regular ticket", price: 15 },
-      { item: "Small popcorn", price: 6 },
-    ],
-  },
-  {
-    id: 28,
-    name: "Corner Cup Coffee",
-    about: "Coffee and matcha by campus",
-    vibe: "Drinks",
-    area: "Southside",
-    price: 6,
-    hours: "Daily 7am-8pm",
-    menu: [
-      { item: "Iced matcha", price: 6 },
-      { item: "Latte", price: 5 },
-    ],
-  },
-  {
-    id: 29,
-    name: "Slice Stop Pizza",
-    about: "Big slices, ready fast",
-    vibe: "Quick eats",
-    area: "Southside",
-    price: 6,
-    hours: "Daily 11am-2am",
-    menu: [
-      { item: "Cheese slice", price: 6 },
-      { item: "Veggie slice", price: 6 },
-      { item: "Two slices and a soda", price: 13 },
-    ],
-  },
-  {
-    id: 30,
-    name: "Sunset Trail Hike",
-    about: "A hill walk with a bay view",
-    vibe: "Outdoors",
-    alsoVibes: ["Activities"],
-    area: "Elmwood",
-    price: 0,
-    hours: "Daily 8am-8pm",
-  },
-  {
-    id: 31,
-    name: "Froyo Central",
-    about: "Swirl your own frozen yogurt",
-    vibe: "Desserts",
-    area: "Downtown",
-    price: 9.50,
-    hours: "Daily noon-11pm",
-    menu: [
-      { item: "Large cup with toppings", price: 9.50 },
-      { item: "Small cup", price: 6 },
-    ],
   },
 ];

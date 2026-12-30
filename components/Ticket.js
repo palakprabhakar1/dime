@@ -1,3 +1,4 @@
+import { showDealLine } from "../lib/deals";
 import { showDate, showRange } from "../lib/format";
 import PlaceButton from "./PlaceButton";
 import PriceCoin from "./PriceCoin";
@@ -17,6 +18,7 @@ export default function Ticket({ plan, children }) {
       <div className="ticket-main">
         <h2 className="place">{plan.name}</h2>
         <p>{plan.about}</p>
+        {plan.deal && <p className="deal-line">{showDealLine(plan.deal)}</p>}
         <dl>
           {facts.map(([label, value]) => (
             <div key={label}>

@@ -9,7 +9,10 @@ export default function DealsPage() {
         <h1>Deals near campus</h1>
       </div>
       <div className="stack content">
-        <p className="note">These are sample deals, not real offers.</p>
+        <p className="quiet">
+          Each deal comes from the place&apos;s own website. Prices are for one
+          person, with tax.
+        </p>
         <DealsList />
       </div>
     </>

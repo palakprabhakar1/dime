@@ -1,3 +1,4 @@
+import { showDealLine } from "../lib/deals";
 import { showDate, showRange } from "../lib/format";
 import { VibeIcon } from "./VibeList";
 
@@ -24,6 +25,7 @@ export default function OpenButton({ plan, isOpen, controls, onClick }) {
             {showDate(plan.date)}, {showRange(plan.start, plan.end)}
           </span>
         </span>
+        {plan.deal && <span className="deal-line">{showDealLine(plan.deal)}</span>}
         {!controls && plan.reason && <span className="reason">{plan.reason}</span>}
       </span>
       {controls && (

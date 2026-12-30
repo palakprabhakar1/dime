@@ -7,6 +7,11 @@ import { MAX_IDEAS, MAX_SWAPS, getMaxPicks } from "../../lib/rankingRules";
 import { sampleFriends } from "../../data/sampleFriends";
 import { places } from "../../data/places";
 
+// Today in Berkeley, like "2026-12-29". The server may be in another time zone.
+function getBerkeleyDate() {
+  return new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+}
+
 // Never trust what a browser sends: check it has the shape we expect.
 function isValid(answers) {
   const isTime = (time) => Number.isFinite(time) && time >= 0 && time <= 26;
@@ -40,6 +45,7 @@ export async function findIdeas(answers, seenIds = []) {
   return pickIdeas({
     answers,
     friends: sampleFriends,
+    today: getBerkeleyDate(),
     ideas: places.filter((idea) => !seenIds.includes(idea.id)),
   });
 }

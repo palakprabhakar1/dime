@@ -2,7 +2,7 @@
 
 Dime helps college students plan hangouts that fit everyone's budget, without anyone having to share what they can spend.
 
-**Status:** working demo. You can plan a hangout from start to finish, and the places are real spots in Berkeley's Southside, checked in December 2026. The friends and deals are made-up sample data. There are no accounts yet, so you can't invite real friends.
+**Status:** working demo. You can plan a hangout from start to finish, and the places are real spots in Berkeley's Southside, checked in December 2026. The deals are real too, from each place's own website. The friends are made-up sample data. There are no accounts yet, so you can't invite real friends.
 
 ## The problem
 
@@ -18,11 +18,15 @@ Students get invited to plans they can't comfortably afford, and saying so in fr
 - **Rank your favorites** and see who in the group is done
 - **See the final hangout** and the order your group ranked the ideas
 - **Save it to your profile**, which is kept in your browser only
-- **Browse sample student deals** by category
+- **Browse real deals** by category, with who can get them and when they end
 
 ## How budgets stay private
 
 Dime uses the lowest budget in the group to choose ideas, but never shows that number, because it would give away someone's budget. The matching runs on the server, which sends back only the ideas that fit. Your friends' budgets are never sent to your browser.
+
+## How deals work
+
+A deal only sets a hangout's price if everyone can get it on that day. Student and first-visit prices show up on the Deals page and the place's page instead. Deals disappear when they end. If a deal has no end date, it disappears 30 days after someone last checked it.
 
 ## How the group picks
 
@@ -33,7 +37,6 @@ With six to eight ideas, everyone's top five count, worth 5, 4, 3, 2, and 1 poin
 ## What's next
 
 - [ ] Accounts, so real friends can join a hangout
-- [ ] Real deals
 - [ ] A hangout summary at the top of the page
 - [ ] Past budgets by type of activity
 - [ ] Separate budgets for food and activities, for when the group hasn't decided

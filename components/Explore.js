@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import { places } from "../data/places";
+import { getDeals } from "../lib/deals";
 import { getSpot, showWalk } from "../lib/map";
 import { getPlace } from "../lib/places";
 import { getVibes } from "../lib/vibes";
+import NavIcon from "./NavIcon";
 import ExploreMap from "./ExploreMap";
 import PlacePage from "./PlacePage";
 import PriceCoin from "./PriceCoin";
+import { useToday } from "./useToday";
 import { VibeIcon, vibeNames } from "./VibeList";
 
 const filters = ["All", "Free", ...vibeNames];
@@ -20,7 +23,8 @@ function matches(place, filter) {
 }
 
 // One place as a card. The button covers all of it, so you can tap anywhere.
-function PlaceCard({ place, onOpen }) {
+function PlaceCard({ place, today, onOpen }) {
+  const deals = today ? getDeals(place.id, today) : [];
   return (
     <div className="place-card">
       <div className="place-row">
@@ -36,6 +40,12 @@ function PlaceCard({ place, onOpen }) {
         </div>
         <PriceCoin price={place.price} browse={place.browse} size={52} />
       </div>
+      {deals.length > 0 && (
+        <p className="deal">
+          <NavIcon name="deals" />
+          {deals[0].deal}
+        </p>
+      )}
     </div>
   );
 }
@@ -46,6 +56,7 @@ export default function Explore() {
   const [picked, setPicked] = useState([]); // The places in the card on the map.
   const [openId, setOpenId] = useState(null); // The place whose page is open.
 
+  const today = useToday();
   const visible = places.filter((place) => matches(place, filter));
   const offMap = visible.filter((place) => !getSpot(place));
 
@@ -87,7 +98,7 @@ export default function Explore() {
           <ul className="place-list">
             {visible.map((place) => (
               <li key={place.id}>
-                <PlaceCard place={place} onOpen={() => setOpenId(place.id)} />
+                <PlaceCard place={place} today={today} onOpen={() => setOpenId(place.id)} />
               </li>
             ))}
           </ul>
@@ -109,7 +120,7 @@ export default function Explore() {
               </p>
             )}
             {picked.length === 1 && (
-              <PlaceCard place={getPlace(picked[0])} onOpen={() => setOpenId(picked[0])} />
+              <PlaceCard place={getPlace(picked[0])} today={today} onOpen={() => setOpenId(picked[0])} />
             )}
             {picked.length > 1 && (
               <ul className="same-spot">

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { getDeals, showDealLine, showUsual, showWhen } from "../lib/deals";
 import { showDate, showPrice, showRange, toDateText } from "../lib/format";
 import { CHECKED_ON } from "../data/places";
-import { getDeals, getPlace } from "../lib/places";
+import { getPlace } from "../lib/places";
 import { showHours } from "../lib/hours";
 import { showWalk } from "../lib/map";
 import { getVibes } from "../lib/vibes";
@@ -63,7 +64,8 @@ const foodVibes = ["Quick eats", "Dine out", "Drinks", "Desserts"];
 // "onStep" adds Back and Next, and anything between the tags goes above them.
 export default function PlacePage({ placeId, plan, onStep, onClose, children }) {
   const place = getPlace(placeId);
-  const deals = getDeals(placeId);
+  const today = toDateText(new Date());
+  const deals = getDeals(placeId, today);
   const dialog = useRef(null);
   const swipe = useRef(null); // Where a finger touched down.
 
@@ -113,11 +115,15 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
       `${showDate(plan.date)}, ${showRange(plan.start, plan.end)}`,
     ],
     plan?.reason && ["Why it fits", plan.reason],
+    plan?.deal && [
+      "Price for your hangout",
+      `${showPrice(plan.price)}. ${showDealLine(plan.deal)}`,
+    ],
     place.order && [
       "Typical cost",
       `${showPrice(place.price)} with tax, for ${place.order}`,
     ],
-    place.price === null && ["Typical cost", "Not checked yet"],
+    place.price === null && ["Usual price", "Not checked yet"],
     ["Hours", <Hours key="hours" place={place} date={plan?.date} />],
     ["Where", <Where key="where" place={place} />],
     place.walk && ["From Sather Gate", showWalk(place)],
@@ -167,7 +173,8 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
                 {place.vibe}, {place.address ?? place.area}
               </p>
             </div>
-            <PriceCoin price={place.price} browse={place.browse} size={60} />
+            {/* A hangout keeps its own price, which can come from a deal. */}
+            <PriceCoin price={plan ? plan.price : place.price} browse={place.browse} size={60} />
           </div>
         </div>
 
@@ -214,17 +221,19 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
               <MiniMap place={place} />
               <p className="place-about">{place.about}</p>
               {place.note && <p className="note place-note">{place.note}</p>}
-              {deals.map((deal) => (
+              {deals.length > 0 && (
                 <button
-                  key={deal.id}
                   type="button"
                   className="deal"
                   onClick={() => setPicked("Deals")}
                 >
                   <NavIcon name="deals" />
-                  {deal.deal}
+                  <span>
+                    {deals[0].deal}
+                    {deals.length > 1 && ` and ${deals.length - 1} more`}
+                  </span>
                 </button>
-              ))}
+              )}
               <dl className="facts">
                 {facts.map(([label, value]) => (
                   <div key={label}>
@@ -264,10 +273,15 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
           {tab === "Deals" &&
             deals.map((deal) => (
               <div className="place-deal" key={deal.id}>
-                <PriceCoin price={deal.price} size={52} />
+                <PriceCoin price={deal.price} text={deal.coin} size={52} />
                 <div>
                   <h3>{deal.deal}</h3>
-                  <p className="quiet">Sample deal, not a real offer.</p>
+                  <p>
+                    {[deal.who ?? "Everyone", showUsual(deal, place)].filter(Boolean).join(". ")}
+                  </p>
+                  <p>{deal.details}</p>
+                  <p className="quiet">{showWhen(deal, today)}</p>
+                  <OutsideLink href={deal.source}>See it on their site</OutsideLink>
                 </div>
               </div>
             ))}
