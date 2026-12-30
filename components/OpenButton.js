@@ -18,7 +18,7 @@ export default function OpenButton({ plan, isOpen, controls, onClick }) {
       <span className="rank-words">
         <span className="place">{plan.name}</span>
         <span className="when">
-          {plan.area}
+          {plan.vibe}
           <span className="comma">, </span>
           <span className="time">
             {showDate(plan.date)}, {showRange(plan.start, plan.end)}

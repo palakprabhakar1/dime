@@ -89,7 +89,7 @@ export default function RankList({ ideas, maxPicks, isLocked, onMove }) {
                       plan={idea}
                       onClick={() => setOpenId(idea.id)}
                     />
-                    <PriceCoin price={idea.price} size={46} />
+                    <PriceCoin price={idea.price} browse={idea.browse} size={46} />
                     {canMove && (
                       <button
                         type="button"

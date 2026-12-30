@@ -374,6 +374,11 @@ button.deal:hover { background: var(--chip); }
 .facts { display: grid; gap: 16px; margin: 24px 0 0; }
 .facts dt { color: var(--muted); font-size: 0.875rem; }
 .facts dd { margin: 0; font-weight: 600; }
+.hours { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: 8px; }
+.hours > span { color: var(--muted); font-weight: 400; }
+.facts small { display: block; margin-top: 4px; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
+.place-note { margin-top: 14px; }
+.outside-link { display: inline-block; padding: 4px 0; color: var(--plum); font-weight: 600; }
 .menu-items { margin: 0 0 16px; padding: 0; list-style: none; }
 .menu-items li { display: flex; justify-content: space-between; gap: 20px; padding: 13px 0; border-bottom: 1px solid var(--line); }
 .menu-items li:first-child { padding-top: 0; }

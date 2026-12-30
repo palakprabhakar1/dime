@@ -20,10 +20,10 @@ export default function GroupRanking({ result, findIdea }) {
                   <div className="rank-words">
                     <span className="place">{idea.name}</span>
                     <span className="when">
-                      {idea.area}, {showDate(idea.date)}
+                      {idea.vibe}, {showDate(idea.date)}
                     </span>
                   </div>
-                  <PriceCoin price={idea.price} size={46} />
+                  <PriceCoin price={idea.price} browse={idea.browse} size={46} />
                 </div>
               </div>
             </li>

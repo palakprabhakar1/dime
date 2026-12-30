@@ -15,8 +15,8 @@ export default function ProfilePage() {
       <div className="stack content">
         <SavedPlans />
         <p className="note">
-          Sample data: these places, prices, and friends are made up. Nothing has
-          been booked.
+          Your friends here are made up, and nothing has been booked. Check a
+          place&apos;s hours before you go.
         </p>
       </div>
     </>

@@ -8,10 +8,10 @@ import "server-only";
 export const sampleFriends = [
   {
     name: "User 1",
-    budget: 15,
+    budget: 25,
     weekday: { start: 15, end: 23 },
     weekend: { start: 10, end: 24 },
-    areas: ["Southside", "Downtown"],
+    areas: ["Southside"],
     vibes: ["Quick eats", "Outdoors"],
     finishesFirst: true,
   },
@@ -20,7 +20,7 @@ export const sampleFriends = [
     budget: 30,
     weekday: { start: 12, end: 24 },
     weekend: { start: 11, end: 26 },
-    areas: ["Downtown", "Elmwood"],
+    areas: ["Southside"],
     vibes: ["Entertainment", "Outdoors", "Activities"],
     finishesFirst: false,
   },

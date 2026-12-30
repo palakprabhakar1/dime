@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { findIdeas } from "../app/hangout/actions";
+import { areas } from "../lib/areas";
 import DayTimes from "./DayTimes";
 import { useIdeas } from "./IdeasContext";
 import PickMany from "./PickMany";
@@ -12,8 +13,8 @@ import YourPicks from "./YourPicks";
 // Change this one number to raise or lower the biggest budget allowed.
 const MAX_BUDGET = 100;
 
-// To add an area, add it to this list. Vibes are in VibeList.js.
-const areas = ["Northside", "Southside", "Downtown", "Elmwood"];
+// There's nothing to ask when Dime only has one area. Areas are in lib/areas.js.
+const asksArea = areas.length > 1;
 
 export default function HangoutForm() {
   // The real budget: always a whole number from 0 to MAX_BUDGET.
@@ -26,8 +27,9 @@ export default function HangoutForm() {
   // The days you are free, each with its own list of time ranges.
   const [days, setDays] = useState([]);
 
-  // The areas and vibes you picked. They start empty, so nothing is chosen for you.
-  const [pickedAreas, setPickedAreas] = useState([]);
+  // The areas and vibes you picked. They start empty, so nothing is chosen for you,
+  // unless there is only one area.
+  const [pickedAreas, setPickedAreas] = useState(asksArea ? [] : areas);
   const [pickedVibes, setPickedVibes] = useState([]);
 
   // Hands the ideas to the next screen, and takes you there.
@@ -110,8 +112,8 @@ export default function HangoutForm() {
             </span>
           </div>
           <p id="budget-hint">
-            Everything you&apos;d pay there, with tax and tip. Getting there
-            isn&apos;t included.
+            Everything you&apos;d pay there, with tax. Tip and getting
+            there aren&apos;t included.
           </p>
 
           {/* The dollar amount is hidden when there is no preference. */}
@@ -169,12 +171,14 @@ export default function HangoutForm() {
 
         <DayTimes days={days} setDays={setDays} />
 
-        <PickMany
-          title="Where do you want to go?"
-          options={areas}
-          picked={pickedAreas}
-          setPicked={setPickedAreas}
-        />
+        {asksArea && (
+          <PickMany
+            title="Where do you want to go?"
+            options={areas}
+            picked={pickedAreas}
+            setPicked={setPickedAreas}
+          />
+        )}
         <VibeList picked={pickedVibes} setPicked={setPickedVibes} />
       </div>
 
@@ -182,7 +186,7 @@ export default function HangoutForm() {
       <YourPicks
         budget={noPreference ? null : budget}
         days={days}
-        areas={areas.filter((area) => pickedAreas.includes(area))}
+        areas={asksArea ? areas.filter((area) => pickedAreas.includes(area)) : null}
         vibes={vibeNames.filter((vibe) => pickedVibes.includes(vibe))}
       >
         <div role="status" className="form-status">

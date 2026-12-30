@@ -83,7 +83,7 @@ export default function SavedPlans() {
                 </div>
                 {/* The tear-off end, like the ticket on the final page. */}
                 <div className="saved-end">
-                  <PriceCoin price={plan.price} size={52} each />
+                  <PriceCoin price={plan.price} browse={plan.browse} size={52} each />
                 </div>
               </li>
             );

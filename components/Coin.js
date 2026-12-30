@@ -18,7 +18,7 @@ export default function Coin({ text, size = 60, free = false }) {
           y="51"
           textAnchor="middle"
           dominantBaseline="central"
-          fontSize={text.length < 4 ? 30 : text.length < 5 ? 25 : 21}
+          fontSize={text.length < 4 ? 30 : text.length < 6 ? (text.length < 5 ? 25 : 21) : 18.5}
         >
           {text}
         </text>

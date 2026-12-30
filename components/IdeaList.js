@@ -75,7 +75,7 @@ export default function IdeaList({ friends }) {
     return (
       <div className="top end">
         <h1>No match yet</h1>
-        <p className="lead">Try another area, vibe, or day, or a longer time.</p>
+        <p className="lead">Try another vibe or day, or a longer time.</p>
       </div>
     );
   }
@@ -135,7 +135,7 @@ export default function IdeaList({ friends }) {
           {/* Never suggest a bigger budget here: it would hint at someone's limit. */}
           {ideas.length < 3 && (
             <p className="lead">
-              Want more ideas? Try another area, vibe, or day, or a longer time.
+              Want more ideas? Try another vibe or day, or a longer time.
             </p>
           )}
         </div>
@@ -187,16 +187,17 @@ export default function IdeaList({ friends }) {
             <summary>How did Dime pick these?</summary>
             <p>
               Each idea works for everyone&apos;s budget and is open when
-              you&apos;re all free. It&apos;s in an area, and has a vibe, that
-              someone in your group picked. The most popular matches come first,
-              and everyone counts the same. You&apos;ll see eight ideas at most,
-              and prices are per person.
+              you&apos;re all free. It has a vibe that someone in your group
+              picked. The most popular matches come first, with a mix of vibes,
+              and everyone counts the same. You&apos;ll see eight ideas at most.
+              Prices are what one person usually pays, with tax but not tip.
             </p>
           </details>
 
           <p className="note">
-            Sample data: your friends User 1 and User 2, these places, and the
-            prices are made up.
+            Sample group: your friends User 1 and User 2 are made up. The
+            places are real, but prices and hours can change, so check before
+            you go.
             {!isDone && " If you ask for new ideas, User 1 always agrees."}
             {canRank && " User 2 finishes ranking a few seconds after you."}
           </p>

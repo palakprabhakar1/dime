@@ -1,7 +1,7 @@
 import { showDate, showRange } from "../lib/format";
 
 // Sums up everything someone picked, with the Create button inside it.
-// A budget of null means no preference.
+// A budget of null means no preference. Areas are null when there was no choice.
 export default function YourPicks({ budget, days, areas, vibes, children }) {
   const times = (day) =>
     [...day.ranges]
@@ -12,9 +12,9 @@ export default function YourPicks({ budget, days, areas, vibes, children }) {
   const rows = [
     ["Max budget, private", [budget === null ? "Any price" : `$${budget}`]],
     ["Free", days.map((day) => `${showDate(day.date)}, ${times(day)}`)],
-    ["Areas", areas],
+    areas && ["Areas", areas],
     ["Vibes", vibes],
-  ];
+  ].filter(Boolean);
 
   return (
     <aside className="picks" aria-labelledby="picks-title">

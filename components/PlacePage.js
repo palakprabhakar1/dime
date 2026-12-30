@@ -2,11 +2,57 @@
 
 import { useEffect, useRef, useState } from "react";
 import { showDate, showPrice, showRange } from "../lib/format";
+import { CHECKED_ON } from "../data/places";
 import { getDeals, getPlace } from "../lib/places";
+import { showHours } from "../lib/hours";
 import { getVibes } from "../lib/vibes";
 import NavIcon from "./NavIcon";
 import PriceCoin from "./PriceCoin";
 import { VibeIcon } from "./VibeList";
+
+// A link that opens in a new tab, so nobody loses their hangout.
+function OutsideLink({ href, children }) {
+  return (
+    <a className="outside-link" href={href} target="_blank" rel="noreferrer">
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
+
+// The hours that apply on your hangout's date, or the usual ones.
+function Hours({ place, date }) {
+  const rows = showHours(place, date ?? CHECKED_ON);
+  if (rows.length === 0) return "Not checked yet";
+  const { closed } = place;
+  return (
+    <>
+      {rows.map(([days, times]) => (
+        <span className="hours" key={days}>
+          <span>{days}</span> {times}
+        </span>
+      ))}
+      {closed && (!date || date <= closed.to) && (
+        <small>
+          Closed {showDate(closed.from)} to {showDate(closed.to)}
+        </small>
+      )}
+    </>
+  );
+}
+
+function Where({ place }) {
+  if (!place.address) return place.area;
+  const goal = encodeURIComponent(`${place.name}, ${place.address}, Berkeley, CA`);
+  return (
+    <>
+      {place.address}{" "}
+      <OutsideLink href={`https://www.google.com/maps/dir/?api=1&destination=${goal}`}>
+        Directions
+      </OutsideLink>
+    </>
+  );
+}
 
 const foodVibes = ["Quick eats", "Dine out", "Drinks", "Desserts"];
 
@@ -65,9 +111,20 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
       `${showDate(plan.date)}, ${showRange(plan.start, plan.end)}`,
     ],
     plan?.reason && ["Why it fits", plan.reason],
-    ["Open", showRange(place.opens, place.closes)],
-    ["Area", place.area],
+    place.order && [
+      "Typical cost",
+      `${showPrice(place.price)} with tax, for ${place.order}`,
+    ],
+    place.price === null && ["Typical cost", "Not checked yet"],
+    ["Hours", <Hours key="hours" place={place} date={plan?.date} />],
+    ["Where", <Where key="where" place={place} />],
     ["Good for", getVibes(place).join(", ")],
+    place.website && [
+      "Website",
+      <OutsideLink key="website" href={place.website}>
+        See their site
+      </OutsideLink>,
+    ],
   ].filter(Boolean);
 
   return (
@@ -84,7 +141,11 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
       <div className="place-page-inside">
         <div className="place-page-top">
           <div className="place-page-bar">
-            <span>Sample place, not real</span>
+            <span>
+              {place.isSample
+                ? "Sample place, not real"
+                : `Checked ${showDate(CHECKED_ON)}`}
+            </span>
             <button
               type="button"
               className="text-button"
@@ -100,10 +161,10 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
                 {place.name}
               </h2>
               <p>
-                {place.vibe}, {place.area}
+                {place.vibe}, {place.address ?? place.area}
               </p>
             </div>
-            <PriceCoin price={place.price} size={60} />
+            <PriceCoin price={place.price} browse={place.browse} size={60} />
           </div>
         </div>
 
@@ -148,6 +209,7 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
           {tab === "Overview" && (
             <>
               <p className="place-about">{place.about}</p>
+              {place.note && <p className="note place-note">{place.note}</p>}
               {deals.map((deal) => (
                 <button
                   key={deal.id}
@@ -181,9 +243,17 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
                 ))}
               </ul>
               <p className="quiet">
-                {menuName === "Menu" ? "A few popular items. " : ""}These prices
-                are made up.
+                {place.isSample
+                  ? "These prices are made up."
+                  : menuName === "Menu"
+                    ? "Listed prices, before tax. They may have changed."
+                    : "Listed prices. They may have changed."}
               </p>
+              {place.website && (
+                <OutsideLink href={place.website}>
+                  See more on their site
+                </OutsideLink>
+              )}
             </>
           )}
 

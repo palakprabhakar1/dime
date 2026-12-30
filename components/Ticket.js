@@ -8,7 +8,7 @@ export default function Ticket({ plan, children }) {
   const facts = [
     ["Day", showDate(plan.date)],
     ["Time", showRange(plan.start, plan.end)],
-    ["Area", plan.area],
+    ["Where", plan.address ?? plan.area],
     ["Vibe", plan.vibe],
   ];
 
@@ -28,7 +28,7 @@ export default function Ticket({ plan, children }) {
         <PlaceButton plan={plan} />
       </div>
       <div className="ticket-end">
-        <PriceCoin price={plan.price} size={88} each />
+        <PriceCoin price={plan.price} browse={plan.browse} size={88} each />
         {children}
       </div>
     </div>
