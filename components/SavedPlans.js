@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { getVibes } from "../lib/vibes";
 import OpenButton from "./OpenButton";
 import PriceCoin from "./PriceCoin";
 import { getKey, useSavedPlans } from "./useSavedPlans";
@@ -64,7 +65,7 @@ export default function SavedPlans() {
                   />
                   <div className="rank-details" id={`saved-${key}`} hidden={!isOpen}>
                     <p>{plan.about}</p>
-                    <p className="tags">{plan.vibe}</p>
+                    <p className="tags">{getVibes(plan).join(", ")}</p>
                     <p className="going">Going: {plan.people.join(", ")}</p>
                     <button
                       type="button"

@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import { flushSync } from "react-dom";
+import { getVibes } from "../lib/vibes";
 import OpenButton from "./OpenButton";
 import PriceCoin from "./PriceCoin";
 import { useDragOrder } from "./useDragOrder";
@@ -105,7 +106,7 @@ export default function RankList({ ideas, maxPicks, isLocked, onMove }) {
 
                 <div className="rank-details" id={`details-${idea.id}`} hidden={!isOpen}>
                   <p>{idea.about}</p>
-                  <p className="tags">{idea.vibe}</p>
+                  <p className="tags">{getVibes(idea).join(", ")}</p>
                 </div>
 
                 {/* Phone screen readers have no arrow keys, so they get these. */}

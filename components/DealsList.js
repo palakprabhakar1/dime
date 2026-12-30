@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { deals } from "../data/deals";
+import { getVibes } from "../lib/vibes";
 import NavIcon from "./NavIcon";
 import PriceCoin from "./PriceCoin";
-import { VibeIcon } from "./VibeList";
+import { VibeIcon, vibeNames } from "./VibeList";
 
-const categories = ["All", "Quick eats", "Dine out", "Entertainment", "Activities"];
+const categories = ["All", ...vibeNames];
 
 export default function DealsList() {
   // Remembers which button was clicked. It starts on "All".
@@ -14,7 +15,7 @@ export default function DealsList() {
 
   // Keeps only the deals that match the selected button.
   const visibleDeals = deals.filter(
-    (deal) => selected === "All" || deal.category === selected
+    (deal) => selected === "All" || getVibes(deal).includes(selected)
   );
 
   return (
@@ -36,11 +37,11 @@ export default function DealsList() {
         {visibleDeals.map((deal) => (
           <li className="place-card" key={deal.id}>
             <div className="place-row">
-              <VibeIcon name={deal.category} />
+              <VibeIcon name={deal.vibe} />
               <div>
                 <h2 className="place">{deal.name}</h2>
                 <p>
-                  {deal.category}, {deal.miles} miles away
+                  {deal.vibe}, {deal.miles} miles away
                 </p>
               </div>
               <PriceCoin price={deal.price} size={52} />
