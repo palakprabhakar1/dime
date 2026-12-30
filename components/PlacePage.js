@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { showDate, showPrice, showRange } from "../lib/format";
+import { showDate, showPrice, showRange, toDateText } from "../lib/format";
 import { CHECKED_ON } from "../data/places";
 import { getDeals, getPlace } from "../lib/places";
 import { showHours } from "../lib/hours";
+import { showWalk } from "../lib/map";
 import { getVibes } from "../lib/vibes";
+import MiniMap from "./MiniMap";
 import NavIcon from "./NavIcon";
 import PriceCoin from "./PriceCoin";
 import { VibeIcon } from "./VibeList";
@@ -20,9 +22,9 @@ function OutsideLink({ href, children }) {
   );
 }
 
-// The hours that apply on your hangout's date, or the usual ones.
-function Hours({ place, date }) {
-  const rows = showHours(place, date ?? CHECKED_ON);
+// The hours that apply on your hangout's date, or today.
+function Hours({ place, date = toDateText(new Date()) }) {
+  const rows = showHours(place, date);
   if (rows.length === 0) return "Not checked yet";
   const { closed } = place;
   return (
@@ -32,7 +34,7 @@ function Hours({ place, date }) {
           <span>{days}</span> {times}
         </span>
       ))}
-      {closed && (!date || date <= closed.to) && (
+      {closed && date <= closed.to && (
         <small>
           Closed {showDate(closed.from)} to {showDate(closed.to)}
         </small>
@@ -118,6 +120,7 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
     place.price === null && ["Typical cost", "Not checked yet"],
     ["Hours", <Hours key="hours" place={place} date={plan?.date} />],
     ["Where", <Where key="where" place={place} />],
+    place.walk && ["From Sather Gate", showWalk(place)],
     ["Good for", getVibes(place).join(", ")],
     place.website && [
       "Website",
@@ -208,6 +211,7 @@ export default function PlacePage({ placeId, plan, onStep, onClose, children }) 
         >
           {tab === "Overview" && (
             <>
+              <MiniMap place={place} />
               <p className="place-about">{place.about}</p>
               {place.note && <p className="note place-note">{place.note}</p>}
               {deals.map((deal) => (

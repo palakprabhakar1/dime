@@ -192,6 +192,69 @@ button.button { width: 100%; cursor: pointer; }
 .picks .none { font-weight: 400; }
 .picks > p { margin-top: 12px; }
 
+/* Explore: the map fills the space between the top and the menu. */
+.app:has(.explore) { display: flex; flex-direction: column; height: 100dvh; min-height: 0; padding-bottom: calc(71px + env(safe-area-inset-bottom)); }
+.app:has(.explore) .logo { padding-bottom: 14px; }
+.app:has(.explore) main { flex: 1; min-height: 0; }
+.explore { display: flex; flex-direction: column; height: 100%; }
+.explore .top { padding-bottom: 14px; }
+.explore-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.explore-title h1 { font-size: 1.75rem; }
+.switch-view {
+  flex: none; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px;
+  background: var(--card); color: var(--plum); font: 600 0.9375rem var(--body); cursor: pointer;
+}
+/* One row of filters that scrolls sideways, right to the edge of the screen. */
+.explore .filters { flex-wrap: nowrap; margin: 12px -20px 0; padding: 4px 20px; overflow-x: auto; scrollbar-width: none; }
+.explore .filters button { flex: none; background: var(--card); }
+.explore .filters button[aria-pressed="true"] { background: var(--plum); }
+.explore-body { flex: 1; min-height: 0; }
+.explore-list { display: none; height: 100%; padding: 18px 20px 24px; overflow-y: auto; }
+.explore-list .place-list { margin-top: 16px; }
+.shows-list .explore-list { display: block; }
+.shows-list .map { display: none; }
+
+.map { position: relative; height: 100%; overflow: clip; background: #f6f5f3; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.map:active { cursor: grabbing; }
+.map-middle { position: absolute; left: 50%; top: 50%; }
+.map-middle img, .mini-map img { position: absolute; max-width: none; pointer-events: none; }
+.map-label {
+  position: absolute; translate: -50% -50%; color: #625c60; font-size: 0.6875rem; font-weight: 600;
+  line-height: 1; white-space: nowrap; pointer-events: none;
+  text-shadow: 0 0 2px white, 0 0 2px white, 0 0 3px white, 0 0 3px white;
+}
+.map-label.big { color: var(--green); font-size: 0.875rem; font-weight: 700; }
+.pin { position: absolute; translate: -50% -50%; display: block; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.pin .coin { display: block; filter: drop-shadow(0 1px 2px rgb(58 22 70 / 0.35)); }
+.pin:hover, .pin:focus-visible, .pin[aria-pressed="true"] { z-index: 1; }
+.pin[aria-pressed="true"] { outline: 3px solid var(--plum); outline-offset: 2px; background: white; }
+.pin:focus-visible { outline-offset: 5px; }
+.group-count {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid white; border-radius: 50%;
+  background: var(--plum); color: white; font: 800 1.125rem/1 var(--heading); box-shadow: 0 1px 4px rgb(58 22 70 / 0.35);
+}
+.map-tools { position: absolute; top: 12px; right: 12px; z-index: 2; display: grid; border-radius: 12px; background: var(--card); box-shadow: 0 2px 8px rgb(58 22 70 / 0.18); }
+.map-tools button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--plum); cursor: pointer; }
+.map-tools svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.map-bottom { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; display: grid; justify-items: start; gap: 6px; pointer-events: none; }
+.map-bottom > * { pointer-events: auto; }
+.osm-credit { padding: 3px 7px; border-radius: 6px; background: rgb(255 255 255 / 0.88); color: #4e4a45; font-size: 0.6875rem; text-decoration: none; }
+.osm-credit:hover { text-decoration: underline; }
+.map-card { width: 100%; max-width: 420px; border-radius: 16px; background: var(--card); box-shadow: 0 6px 20px rgb(58 22 70 / 0.18); cursor: auto; }
+.map-hint { padding: 12px 16px; color: var(--muted); font-size: 0.875rem; }
+.same-spot { max-height: 232px; margin: 0; padding: 6px 0; overflow-y: auto; list-style: none; touch-action: pan-y; }
+.same-spot button {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 52px;
+  padding: 5px 16px; border: 0; background: none; color: inherit; font: 600 1rem var(--body); text-align: left; cursor: pointer;
+}
+.same-spot button:hover { background: var(--soft); }
+.same-spot button:focus-visible { outline-offset: -3px; }
+
+/* The small piece of map on a place's page. */
+.mini-map { position: relative; height: 150px; margin-bottom: 18px; border-radius: 14px; overflow: hidden; background: #f6f5f3; }
+.mini-map .osm-credit { position: absolute; left: 6px; bottom: 6px; }
+.mini-pin { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 22px; height: 22px; border: 4px solid white; border-radius: 50%; background: var(--plum); box-shadow: 0 1px 4px rgb(58 22 70 / 0.5); }
+
 /* Filter buttons */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; }
 .filters button {
@@ -573,6 +636,15 @@ summary { font-weight: 600; cursor: pointer; }
    form sits beside "Your picks". Everything lines up in a 1000px wide area. */
 @media (min-width: 900px) {
   .app { --side: max(20px, calc((100% - 1000px) / 2)); max-width: none; padding-bottom: 48px; }
+  /* Explore shows the list and the map side by side. */
+  .app:has(.explore) { padding-bottom: 0; }
+  .explore .top > * { max-width: none; }
+  .explore .filters { margin: 14px 0 0; padding: 4px; margin-left: -4px; }
+  .switch-view { display: none; }
+  .explore-body { display: grid; grid-template-columns: 400px minmax(0, 1fr); }
+  .explore-list, .shows-list .explore-list { display: block; }
+  .map, .shows-list .map { display: block; }
+
   .logo, .top, .progress, .content { padding-left: var(--side); padding-right: var(--side); }
   .content { padding-top: 24px; padding-bottom: 24px; }
   .content:has(> .hangout-form) { margin-bottom: -48px; padding: 24px var(--side) 72px; }

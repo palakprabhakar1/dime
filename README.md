@@ -10,6 +10,7 @@ Students get invited to plans they can't comfortably afford, and saying so in fr
 
 ## What you can do
 
+- **Explore the map** of 72 places, with a price on each one, and filter it by free or by vibe
 - **Set your preferences:** your max budget, the days and times you're free, and vibes
 - **Open any place** for its hours, typical cost, menu prices, and address
 - **Get up to eight ideas** that fit everyone's budget and schedule
@@ -32,11 +33,14 @@ With six to eight ideas, everyone's top five count, worth 5, 4, 3, 2, and 1 poin
 ## What's next
 
 - [ ] Accounts, so real friends can join a hangout
-- [ ] A map of every place
 - [ ] Real deals
 - [ ] A hangout summary at the top of the page
 - [ ] Past budgets by type of activity
 - [ ] Separate budgets for food and activities, for when the group hasn't decided
+
+## Credits
+
+The map, addresses, and walking times use data from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors.
 
 ## Run it on your computer
 
