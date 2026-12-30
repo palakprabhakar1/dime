@@ -51,7 +51,7 @@ export const vibeNames = vibes.map((vibe) => vibe.name);
 // The drawing for one vibe. The words beside it say the same thing.
 export function VibeIcon({ name }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
+    <svg className="vibe-icon" viewBox="0 0 24 24" aria-hidden="true">
       {vibes.find((vibe) => vibe.name === name)?.drawing}
     </svg>
   );

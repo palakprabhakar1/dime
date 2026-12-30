@@ -1,5 +1,6 @@
 import { showDate } from "../lib/format";
 import PriceCoin from "./PriceCoin";
+import { VibeIcon } from "./VibeList";
 
 // Every idea your group voted for, best first. Two ideas can share a number,
 // so the numbers come from the votes, not from the list.
@@ -15,6 +16,7 @@ export default function GroupRanking({ result, findIdea }) {
               <span className="number">{place}</span>
               <div className="rank-card">
                 <div className="rank-row">
+                  <VibeIcon name={idea.vibe} />
                   <div className="rank-words">
                     <span className="place">{idea.name}</span>
                     <span className="when">

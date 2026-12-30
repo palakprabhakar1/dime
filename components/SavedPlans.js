@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useState } from "react";
 import OpenButton from "./OpenButton";
 import PriceCoin from "./PriceCoin";
-import { VibeIcon } from "./VibeList";
 import { getKey, useSavedPlans } from "./useSavedPlans";
 
 // The hangouts you saved, soonest first. Tap one for its details.
@@ -65,10 +64,7 @@ export default function SavedPlans() {
                   />
                   <div className="rank-details" id={`saved-${key}`} hidden={!isOpen}>
                     <p>{plan.about}</p>
-                    <p className="tags">
-                      <VibeIcon name={plan.vibe} />
-                      {plan.vibe}
-                    </p>
+                    <p className="tags">{plan.vibe}</p>
                     <p className="going">Going: {plan.people.join(", ")}</p>
                     <button
                       type="button"

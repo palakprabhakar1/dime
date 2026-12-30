@@ -4,7 +4,6 @@ import { Fragment, useState } from "react";
 import { flushSync } from "react-dom";
 import OpenButton from "./OpenButton";
 import PriceCoin from "./PriceCoin";
-import { VibeIcon } from "./VibeList";
 import { useDragOrder } from "./useDragOrder";
 
 // Every idea in your order. Drag a card to move it, or tap it for details.
@@ -78,6 +77,13 @@ export default function RankList({ ideas, maxPicks, isLocked, onMove }) {
                 }
               >
                 <div className="rank-row">
+                  <OpenButton
+                    plan={idea}
+                    isOpen={isOpen}
+                    controls={`details-${idea.id}`}
+                    onClick={() => setOpenId(isOpen ? null : idea.id)}
+                  />
+                  <PriceCoin price={idea.price} size={46} />
                   {canMove && (
                     <button
                       type="button"
@@ -95,21 +101,11 @@ export default function RankList({ ideas, maxPicks, isLocked, onMove }) {
                       </svg>
                     </button>
                   )}
-                  <OpenButton
-                    plan={idea}
-                    isOpen={isOpen}
-                    controls={`details-${idea.id}`}
-                    onClick={() => setOpenId(isOpen ? null : idea.id)}
-                  />
-                  <PriceCoin price={idea.price} size={46} />
                 </div>
 
                 <div className="rank-details" id={`details-${idea.id}`} hidden={!isOpen}>
                   <p>{idea.about}</p>
-                  <p className="tags">
-                    <VibeIcon name={idea.vibe} />
-                    {idea.vibe}
-                  </p>
+                  <p className="tags">{idea.vibe}</p>
                 </div>
 
                 {/* Phone screen readers have no arrow keys, so they get these. */}
